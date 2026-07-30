@@ -1,0 +1,190 @@
+patient-row .info-wrapper {
+    border-left: 10px solid map-get($background, gray3);
+    padding: 0 0 0 15px;
+    min-height: 90px;
+    display: flex;
+    cursor: pointer;
+
+    &.red {
+        border-left-color: #f32836;
+    }
+
+    &.pink {
+        border-left-color: #ffc6ff;
+    }
+
+    &.green {
+        border-left-color: #8ecc69;
+    }
+
+    &.orange {
+        border-left-color: #f79f55;
+    }
+
+    &.yellow {
+        border-left-color: #fdd95b;
+    }
+
+    &.blue {
+        border-left-color: map-get($background, blue);
+    }
+
+    &.patient-simple {
+        min-height: 45px;
+
+        .details {
+            padding: 5px 35px 3px 0;
+            position: relative;
+        }
+
+        .icon-custom-heartbeat {
+            position: absolute;
+            right: 10px;
+            top: 7px;
+        }
+
+        .time {
+            position: absolute;
+            right: 10px;
+            bottom: 7px;
+        }
+    }
+
+    .details {
+        flex: 1;
+        padding-top: 10px;
+        padding-right: 13px;
+        overflow: hidden;
+
+        .location-info {
+            font-size: 0;
+            display: flex;
+            align-items: flex-start;
+            font-weight: map-get($font-weights, medium);
+
+            span {
+                color: #4c4c4c;
+                padding: 0 3px;
+                font-size: 1.2rem;
+                margin-right: 5px;
+                text-transform: uppercase;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+                line-height: 1.2rem;
+
+                &.location {
+                    background-color: #7f7f7f;
+                    color: #fff;
+                    border: solid 2px #7f7f7f;
+                }
+
+				&.location-hold {
+					border: solid 2px #333;
+				}
+            }
+
+            ion-icon {
+                color: map-get($background, gray8);
+                font-size: 1.8rem;
+                flex: 1;
+                text-align: right;
+                margin-top: -1px;
+                padding-left: 10px;
+
+                &.yellow {
+                    color: map-get($status-colors, abnormal);
+                }
+
+                &.red {
+                    color: map-get($status-colors, critical);
+                }
+            }
+        }
+
+        .name {
+            font-size: 2.2rem;
+            color: #191919;
+            line-height: 2.2rem;
+        }
+
+        .name {
+            display: flex;
+            align-items: baseline;
+            width: calc(100% - 15px);
+
+            .text {
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+        }
+
+        .patient-indicator {
+            display: inline-block;
+            background-color: map-get($status-colors, abnormal-red);
+            width: 13px;
+            height: 13px;
+            border-radius: 7px;
+            margin-left: 10px;
+            flex-shrink: 0;
+        }
+
+        .demographics {
+            color: map-get($background, gray8);
+            font-size: 1.2rem;
+            display: flex;
+            text-transform: lowercase;
+
+            b {
+                text-transform: capitalize;
+                color: #191919;
+            }
+        }
+
+        .footer {
+            display: flex;
+            padding: 2px 0;
+
+            .time {
+                margin-left: 5px;
+                font-size: 1.3rem;
+                display: flex;
+                align-items: center;
+                overflow: hidden;
+
+                ion-icon {
+                    margin-left: 4px;
+                    font-size: 1.7rem;
+                }
+
+                span {
+                    white-space: nowrap;
+                    text-overflow: ellipsis;
+                    overflow: hidden;
+                }
+            }
+
+            .complaint {
+                font-size: 1.4rem;
+                color: #020504;
+                display: flex;
+                align-items: center;
+                overflow: hidden;
+                flex: 1;
+
+                ion-icon {
+                    color: #b2b2b2;
+                    margin-right: 6px;
+                    font-size: 1.4em
+                }
+
+                span {
+                    white-space: nowrap;
+                    text-overflow: ellipsis;
+                    overflow: hidden;
+                }
+            }
+        }
+    }
+}

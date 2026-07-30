@@ -1,0 +1,86 @@
+patient-comments{
+    .comments{
+        margin-bottom: 0;
+
+        .item-md, .item-ios{
+            padding-left: 0px;
+        }
+
+        .comment{
+            font-size: 1.2rem;
+
+            .input-wrapper{
+                padding-top: 10px;
+                padding-bottom: 10px;
+            }
+        }
+
+        ion-item-sliding:first-child{
+            .input-wrapper{
+                padding-top: 0px;
+            }
+            .item-md ion-avatar[item-start], .item-ios ion-avatar[item-start]{
+                padding-top: 2px;
+            }
+        }
+
+        p{
+            font-size: 1.6rem;
+            font-weight: map-get($font-weights, medium);
+            color: map-get($colors, dark);
+            margin-bottom: 2px;
+        }
+
+        b{
+            color: map-get($colors, gray);
+        }
+
+        .item-md.item-block .item-inner, .item-ios.item-block .item-inner{
+            border-bottom: solid 1px map-get($background , gray11 );
+        }
+    }
+
+    .list-ios.comments > .item-block:last-child, .list-ios.comments > .item-wrapper:last-child .item-block {
+        border-bottom: none;
+    }
+
+    .list-ios.comments > .item-block:last-child .item-inner, .list-ios.comments > .item-wrapper:last-child .item-block .item-inner {
+        border-bottom:1px solid map-get($background , gray11 );
+    }
+
+    .comment-color{
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: lightgreen;
+    }
+    .comments-action{
+        margin-top: 5px;
+        button{
+            margin-top: 0;
+            margin-bottom: -7px;
+        }
+    }
+
+    .item-md ion-avatar[item-start], .item-ios ion-avatar[item-start]{
+        margin-right: 0;
+        text-align: center;
+        padding-top:6px;
+    }
+
+    .comments-action{
+        padding-left: 40px;
+    }
+
+    .message{
+        padding: 10px 10px 10px 40px;
+        color: map-get($colors, primary);
+    }
+
+    ion-item-sliding{
+        .icon{
+            font-size: 2rem;
+        }
+    }
+}

@@ -1,0 +1,50 @@
+page-vitals {
+    .chart-title{
+        text-transform: uppercase;
+        margin-top: 15px;
+        padding-left: 15px;
+    }
+
+    .changeView{
+        font-weight: map-get($font-weights, medium);
+        font-size: 1.6 rem;
+        border-bottom: solid 1px map-get($background , gray11);
+        padding: 13px;
+        text-transform: uppercase;
+        display: flex;
+        justify-content: space-between;
+
+        ion-icon{
+            transform: rotate(90deg);
+        }
+    }
+    .pulse-chart{
+        .chartWrapper {
+            position: relative;
+        }
+
+        .chartWrapper>canvas {
+            position: absolute;
+            left: 0;
+            top: 0;
+            pointer-events: none;
+            background: rgba(255, 255, 255, .8);
+        }
+
+        .chartAreaWrapper {
+            overflow-x: scroll;
+            position: relative;
+            width: 100%;
+        }
+
+        .chartAreaWrapper2 {
+            position: relative;
+            height: 160px;
+            min-width: 100%;
+        }
+
+        canvas.ycanvas {
+            height: 160px;
+        }
+    }
+}

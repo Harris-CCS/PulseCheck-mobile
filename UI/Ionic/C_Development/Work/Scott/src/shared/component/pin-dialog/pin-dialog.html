@@ -1,0 +1,49 @@
+<ion-content>
+    <ion-item>
+        <span class="pin-info">
+            {{globals.getLabel('enterPin')}}
+            <span *ngIf="!setup && !checkOnly" class="pin-info-alt">
+                <br/> (4 digits, {{attempts}} {{globals.getLabel('attempts')}})
+            </span>
+        </span>
+        <span class="pin-mask">
+            {{pinMask}}
+        </span>
+    </ion-item>
+    <div class="number-pad">
+        <button
+            ion-button
+            outline
+            class="number-key"
+            [ngClass]="{'last-nr': idx == 9}"
+            *ngFor="let nr of numbers; let idx = index" (tap)="onNumberClicked(nr)">
+            {{nr}}
+        </button>
+        <button ion-button icon-only clear (tap)="onDeleteClicked()">
+            <ion-icon name="md-backspace">
+            </ion-icon>
+        </button>
+    </div>
+
+    <ion-buttons right class="pin-actions">
+        <button
+            ion-button
+            clear
+            color="secondary"
+            right
+            (click)="onCancelClicked()"
+            *ngIf="enableCancel">
+            {{globals.getLabel('cancel')}}
+        </button>
+        <button
+            ion-button
+            clear
+            color="secondary"
+            right
+            (click)="onOkClicked()"
+            *ngIf="setup"
+            [disabled]="pinCode?.length != 4">
+            {{globals.getLabel('ok')}}
+        </button>
+    </ion-buttons>
+</ion-content>

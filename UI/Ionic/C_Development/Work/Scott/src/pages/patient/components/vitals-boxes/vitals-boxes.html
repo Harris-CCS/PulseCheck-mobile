@@ -1,0 +1,16 @@
+<div class="boxes">
+    <ng-container *ngFor="let vital of vitals">
+        <div class="box box-{{vital.colorCode}}">
+            <div class="box-content">
+                <div class="box-label">{{vital.label}}</div>
+                <ng-container *ngIf="vital.label == 'BP'; else simpleVital">
+                    <span class="bottom-border">{{vital.value[0]}}</span>
+                    <span>{{vital.value[1]}}</span>
+                </ng-container>
+                <ng-template #simpleVital>
+                    <span>{{vital.value}}</span>
+                </ng-template>
+            </div>
+        </div>
+    </ng-container>
+</div>

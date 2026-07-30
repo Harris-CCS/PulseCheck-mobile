@@ -1,0 +1,15 @@
+<ion-header>
+    <ion-navbar [ngClass]="{'visible': visible}">
+        <ion-title left>
+            <div class="warning">!</div>
+            <div class="content">
+                <div class="title">{{globals.getLabel('criticalResReturned')}}</div>
+                <div class="message">{{message}}</div>
+            </div>
+        </ion-title>
+        <ion-buttons right>
+            <button ion-button clear (tap)="hide()">{{globals.getLabel('dismiss')}}</button>
+            <button ion-button clear (tap)="onView()">{{globals.getLabel('view')}}</button>
+        </ion-buttons>
+    </ion-navbar>
+</ion-header>

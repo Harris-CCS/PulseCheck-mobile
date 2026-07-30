@@ -1,0 +1,19 @@
+additional-filters {
+    ion-header ion-navbar {
+        .toolbar-content ion-title .toolbar-title {
+            color: #666;
+
+            &.toolbar-title-md {
+                text-align: center;
+            }
+        }
+
+        ion-buttons[left] button.bar-button {
+            color: #333;
+        }
+    }
+
+    ion-content.content-md ion-list:last-child ion-list-header ion-label {
+        margin-top: 50px;
+    }
+}

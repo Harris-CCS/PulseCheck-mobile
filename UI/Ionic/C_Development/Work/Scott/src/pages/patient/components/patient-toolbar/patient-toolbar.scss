@@ -1,0 +1,178 @@
+patient-toolbar {
+    display: block;
+
+    .toolbar__container{
+        background: map-get($background, gray3);
+        //border-top: solid 1px map-get($background, gray8);
+        display: flex;
+        font-size: 11px;
+        color: map-get($background, gray4);
+    }
+
+    .location-icon{
+        font-size: 1.9rem;
+        margin: 0 15px;
+        padding-top: 3px;
+        color: map-get($background, gray7);
+    }
+
+    .doctor-icon{
+        left: 2px;
+        top: 6px;
+        transform: none;
+    }
+
+    .location__container{
+        width: 124px;
+        background: map-get($colors, primary);
+        display: flex;
+        padding: 9px 8px 7px 0px;
+        color: map-get($colors, white);
+        font-size: 1rem;
+		flex-direction: column;
+		text-indent: 10px;
+		justify-content: center;
+    }
+
+    patient-signup{
+        &.providers-wrapper{
+            position: relative;
+            flex: 1;
+            padding: 9px 8px 7px 30px;
+            overflow: hidden;
+            justify-content: flex-start;
+        }
+
+        .providers{
+            display: flex;
+            padding-left: 6px;
+            text-overflow: hidden;
+
+            .provider{
+                text-align: left;
+                display: block;
+                span {
+                    display: block;
+                }
+                span.role{
+                    text-align: left;
+                    line-height: 1.2rem;
+                }
+                span.initials{
+                    font-size: 1.6rem;
+                    line-height: 1.8rem;
+                    padding-left:0;
+                    text-transform: uppercase;
+                }
+                @media screen and (max-width: 320px) {
+                    span.role{
+                        font-size: 1rem;
+                        line-height: 1rem;
+                    }
+                    span.initials{
+                        font-size: 1.4rem;
+                        line-height: 1.6rem;
+                    }
+                }
+            }
+
+            ion-icon {
+                position: absolute;
+                left: 12px;
+                top: 12px;
+                font-size: 1em;
+                line-height: 1.4em;
+
+                @media screen and (max-width: 400px) {
+                    left: 10px;
+                    top: 8px;
+                }
+            }
+        }
+
+        .provider + .provider{
+            margin-left: 20px;
+        }
+        @media screen and (max-width: 400px) {
+            .provider + .provider{
+                margin-left: 10px;
+            }
+        }
+    }
+
+    .item-details{
+        font-size: 1.6rem;
+        font-weight: bold;
+    }
+
+    .item-label{
+        text-transform: uppercase;
+    }
+
+    .tab-actions{
+        padding: 0px 5px;
+        color: map-get($colors, gray);
+        border-top: solid 1px map-get($background, gray8);
+        background: map-get($background, gray3 );
+        box-sizing: border-box;
+        font-size: 1.3rem;
+        display: flex;
+        border-bottom: 1px solid map-get($background, gray5);
+        margin-bottom: 1px;
+    }
+
+    .tab-action{
+        padding: 7px;
+        text-transform: uppercase;
+        font-size: 0.9rem;
+        display: flex;
+        flex-direction: column;
+        align-items: left;
+        justify-content: center;
+        color: map-get($colors, gray );
+        flex: 1;
+        & + .tab-action{
+            border-left: solid 1px map-get($background, gray8)
+        }
+    }
+
+    .action-label{
+        font-size: 1.4rem;
+        line-height: 1.2rem;
+        color: map-get($colors, primary );
+        margin-top:3px;
+    }
+
+    .tab-action--green, .tab-action--green .action-label{
+        color: map-get($colors, secondary );
+
+        .action-label{
+            font-size: 1.8rem;
+            line-height: 1.5rem;
+        }
+    }
+
+    patient-signup .action-layer:after{
+        left: 10px;
+        right: auto;
+    }
+
+    patient-signup .providers ion-icon.swap {
+        font-size: 1em;
+        line-height: 1.4em;
+        background-color: #8C8B8B;
+    }
+
+    @media screen and (max-width: 400px){
+        .location__container{
+            width: 100px;
+            font-size: 1rem;
+            line-height: 1rem;
+        }
+
+        .item-details{
+            font-size: 1.4rem;
+            line-height: 1.6rem;
+        }
+    }
+}

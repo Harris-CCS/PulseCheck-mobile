@@ -1,0 +1,6 @@
+<ion-content>
+    <patient-toolbar [onPatient]="patient" [userInfo]="userInfo" [locationBusy]="locationBusy" [rolePriorities]="rolePriorities"></patient-toolbar>
+    <orders-list
+        [orders]="(orders$|async)?.X">
+    </orders-list>
+</ion-content>

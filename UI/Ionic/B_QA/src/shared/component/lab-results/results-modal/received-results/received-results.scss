@@ -1,0 +1,61 @@
+received-results {
+    .lab-results-select-all {
+        margin-bottom: 10px;
+    }
+
+    .item > ion-icon, .item-inner > ion-icon {
+        font-size: 1.4em;
+        min-height: 0;
+        opacity: 0.5;
+
+        &.critical, &.all-selected {
+            opacity: 1;
+        }
+    }
+    
+    ion-content ion-list .result-wrapper {
+        width: 100%;
+        .abnormal {
+            color: map-get($status-colors, abnormal);
+        }
+
+        .critical {
+            color: map-get($status-colors, critical);
+        }
+
+        .result-group {
+            overflow: hidden;
+    
+            &.collapsed {
+                height: 0;
+            }
+
+            ion-item.item-checkbox-disabled ion-label {
+                opacity: 1;
+                font-weight: map-get($font-weights, normal);
+                
+                .range {
+                    font-weight: map-get($font-weights, medium);  
+                }
+
+                .field-result {
+                    font-size: 1.8rem;
+                }
+            }
+        }
+
+        ion-item.result-header ion-label >div, .result-group ion-item ion-label >div {
+            text-overflow: ellipsis;
+            overflow: hidden;
+            white-space: nowrap;
+
+            &.result-code, &.result-value {
+                display:flex;
+                
+                span {
+                    white-space: normal;
+                }
+            }
+        }
+    }
+}

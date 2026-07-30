@@ -1,0 +1,84 @@
+simple-order-list{ 
+    display: inline-block;
+    width: 100%;
+    ion-list ion-item.item.item-block {
+        border-bottom: 1px solid map-get($background, gray5);
+        
+
+        ion-checkbox {
+            button.item-cover {
+                padding-right: 0;
+            }
+
+            .checkbox-icon {
+                border-color: map-get($colors, secondary);
+            }
+        }
+
+        .item-inner {
+            padding-right: 0;
+            border: none;
+
+            .input-wrapper ion-label.label {
+                white-space: normal;
+                color: map-get($background, gray17);
+                margin-right: 0;
+
+                .label-content {
+                    display: flex;
+                    align-items: center;
+
+                    .wrapper {
+                        flex: 1;
+                    }
+
+                    button.button {
+                        margin-right: 10px;
+                        flex-shrink: 0;
+                    }
+                }
+
+                .order-details {
+                    color: map-get($background, gray18);
+                    font-size: 1.4rem;
+
+                    .dose .dose-value {
+                        text-transform: lowercase;
+                    }
+                }
+
+                .extra-info {
+                    border-top: 1px solid map-get($background, gray9);
+                    margin-top: 10px;
+                    line-height: 1;
+                    display: flex;
+                    padding-top: 10px;
+
+                    button.button {
+                        padding: 0;
+                        margin: 0;
+                        height: auto;
+
+                        &:first-child {
+                            margin-right: 25px;
+                        }
+
+                        .button-inner {
+                            text-transform: capitalize;
+                            color: map-get($background, gray17);
+                            font-weight: map-get($font-weights, medium);
+
+                            .dots {
+                                font-size: 2.4rem;
+                                line-height: 0.4rem;
+                                display: inline-block;
+                                height: 18px;
+                                margin-left: 10px;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,32 @@
+services-list >ion-list {
+    &.list-ios >div questionnaire form {
+        margin-left: 39px;
+    }
+
+    &.list-md >div questionnaire form {
+        margin-left: 56px;
+    }
+
+    &.list >div {
+        &.multiple {
+            questionnaire form {
+                margin-left: 60px;
+            }
+        }
+    
+        >ion-item >.item-inner >.input-wrapper {
+            >ion-select {
+                order: -1;
+                padding: 11px 16px;
+        
+                .select-text {
+                    color: map-get($colors, secondary);
+                }
+            }
+
+            ion-label.label {
+                white-space: normal;
+            }
+        }
+    }
+}

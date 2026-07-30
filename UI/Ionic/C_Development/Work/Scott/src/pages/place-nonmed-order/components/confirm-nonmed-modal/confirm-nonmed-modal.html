@@ -1,0 +1,61 @@
+<ion-header>
+    <ion-navbar>
+        <ion-buttons left>
+            <button
+                ion-button
+                (tap)="onCancelClicked()">
+                {{globals.getLabel('cancel')}}
+            </button>
+        </ion-buttons>
+        <ion-title>{{globals.getLabel('nonMedicationOrder')}}</ion-title>
+        <ion-buttons right>
+            <button
+                *ngIf="orderingPhysician || orderingOnlyPhysician"
+                ion-button
+                (tap)="onOkClicked()"
+                color="secondary">
+                {{globals.getLabel('ok')}}
+            </button>
+        </ion-buttons>
+    </ion-navbar>
+</ion-header>
+
+<ion-content>
+    <ion-list>
+        <ion-list-header>
+            <ion-label class="mandatory">
+                {{globals.getLabel('orderingPhysician')}}
+            </ion-label>
+        </ion-list-header>
+        
+        <ion-item class="align-right">
+            <ion-select
+                [(ngModel)]="orderingPhysician"
+                (ionChange)="onOrderingChanged($event)"
+                [placeholder]="globals.getLabel('orderingPhysician')">
+                <ion-option
+                    *ngFor="let option of orderingPhysicians"
+                    [value]="option.Value">
+                    {{option.Text}}
+                </ion-option>
+            </ion-select>
+        </ion-item>
+
+        <ion-item no-lines class="align-right separator">
+            {{globals.getLabel('or')}}
+        </ion-item>
+
+        <ion-item class="align-right">
+            <ion-select
+                [(ngModel)]="orderingOnlyPhysician"
+                (ionChange)="onOrderingOnlyChanged($event)"
+                [placeholder]="globals.getLabel('orderingOnly')">
+                <ion-option
+                    *ngFor="let option of orderingOnlyPhysicians"
+                    [value]="option.Value">
+                    {{option.Text}}
+                </ion-option>
+            </ion-select>
+        </ion-item>
+    </ion-list>
+</ion-content>

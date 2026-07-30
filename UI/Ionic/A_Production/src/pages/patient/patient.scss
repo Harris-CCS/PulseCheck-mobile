@@ -1,0 +1,107 @@
+page-patient{
+    .tabs-patient{
+        .tabbar{
+            padding: 0 10px;
+        }
+        .has-title-only + .icon-only{
+            margin-left: auto;
+        }
+        super-tab-button{
+            flex: initial;
+            -webkit-box-flex: initial;
+            -webkit-flex: initial;
+            -ms-flex: initial;
+            padding: 0 12px;
+
+
+
+
+
+            @media screen and (max-width: 400px) {
+                padding: 0 8px;
+                .tab-button-text{
+                    font-size: 1.4rem;
+                }
+            }
+        }
+
+        super-tabs-toolbar > ion-toolbar.toolbar .tab-buttons-container{
+            .indicator{
+                display: none;
+            }
+            .tab-buttons super-tab-button {
+                height: auto;
+                flex: initial;
+                width: auto;
+                padding: 0 10px;
+                overflow: visible;
+
+                ion-badge.badge {
+                    background-color: map-get($status-colors, critical);
+                    border: 2px solid #fff;
+                    border-radius: 50%;
+                    padding: 2px;
+                    font-size: 1rem;
+                    top: -10px !important;
+                    right: -2px !important;
+                    height: 21px;
+                    width: 21px;
+                    line-height: 1.3rem;
+                }
+
+                .title{
+                    font-size: 1.6rem;
+                }
+
+                >.icon{
+                    border: solid 1px map-get($colors, gray);
+                    border-radius: 4px;
+                    min-width: 22px;
+                    width: 22px;
+                    height: 22px;
+                    box-sizing: border-box;
+                    margin-top: 0;
+                    position: relative;
+                }
+
+                &[ng-reflect-selected=true], &.selected{
+                    color: map-get($colors, secondary);
+
+                    &.icon-only .icon{
+                        background: map-get($colors, secondary);
+                        color: map-get($colors, white);
+                        border-color: map-get($colors, secondary);
+                    }
+                    .tab-button-text, .tab-button-icon{
+                        transform: none;
+                        transition: none;
+                    }
+                }
+            }
+        }
+
+        super-tabs-container {
+            flex: 1;
+        }
+    }
+
+    .patient-container{
+        display: flex;
+        flex-direction: row nowrap;
+		border-bottom: solid 1px map-get($background, gray8);
+
+        patient-row{
+            width: 100%;
+            flex: 1;
+        }
+
+        lab-results {
+            display: flex;
+        }
+    }
+    .disabled{
+        cursor: default;
+        opacity: .4;
+        pointer-events: none;
+    }
+}

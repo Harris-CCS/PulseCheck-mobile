@@ -1,0 +1,32 @@
+<ion-header>
+    <ion-navbar class="modal-header">
+        <ion-buttons left>
+            <button ion-button (tap)="dismiss()">Close</button>
+        </ion-buttons>
+        <ion-title *ngIf="patient">{{patient.FirstName}} {{patient.LastName}}</ion-title>
+    </ion-navbar>
+</ion-header>
+
+<ion-content>
+    <div class="modal-title">
+        VISIT HISTORY
+        <span (tap)="onShiftOrder()">
+            TIME
+            <ion-icon name="md-swap"></ion-icon>
+        </span>
+    </div>
+    <ion-list *ngIf="history_items; else loading">
+        <ion-item *ngFor="let item of history_items" [ngClass]="{'isMostRecent': item.isMostRecent}">
+            <div class="history-date item-title">
+               {{item.Date | date:'EEE MMM d, y HH:mm'}}
+               <div>{{item.Site.Name}}</div>
+            </div>
+            <div class="history-description" *ngIf="item.Complaint">{{item.Complaint.Name}}</div>
+            <div class="history-diagnosis" *ngIf="item.Diagnosis">
+                <div class="item-title">DIAGNOSIS</div>
+                {{item.Diagnosis}}
+            </div>
+        </ion-item>
+    </ion-list>
+    <ng-template #loading><div class="pulse-loading"><ion-spinner></ion-spinner></div></ng-template>
+</ion-content>

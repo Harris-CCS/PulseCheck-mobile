@@ -1,0 +1,16 @@
+<ion-content>
+    <services-list
+        #servicesList
+        (onSelect)="onSelect($event)"
+        [items]="services">
+    </services-list>
+    <button
+        class="toast-button"
+        color="secondary"
+        ion-button
+        block
+        (tap)="onCreateOrderClicked()"
+        [ngClass]="{'show-toast-button': selectedItems.length && servicesList.valid}">
+        {{globals.getLabel('createOrder')}}
+    </button>
+</ion-content>

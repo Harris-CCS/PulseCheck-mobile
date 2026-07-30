@@ -1,0 +1,23 @@
+<div class="providers" (tap)="onTap()" *ngIf="patientData?.providers as providers">
+    <ng-container *ngFor="let provider of providers">
+        <div class="provider">
+            <span class="role">{{provider.role}}</span>
+            <span
+                class="initials"
+                [ngClass]="{'assigned-to-me':provider.isUser}">
+                {{provider.initials | lowercase }}
+            </span>
+        </div>
+    </ng-container>
+    <ng-container *ngIf="userInfo.availableRoles">
+        <ion-icon
+            *ngIf="providers.availableSlots && !providers.assignedToMe"
+            name="md-add">
+        </ion-icon>
+        <ion-icon
+            *ngIf="!providers.availableSlots && !providers.assignedToMe"
+            class="swap"
+            name="md-swap">
+        </ion-icon>
+    </ng-container>
+</div>

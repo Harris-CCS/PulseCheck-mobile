@@ -1,0 +1,21 @@
+page-device-registration ion-content {
+    .configure-server {
+        display: inline-block;
+        text-align: center;
+        cursor: pointer;
+        line-height: 60px;
+        background: rgba(255, 255, 255, 0.8);
+        margin: 10px;
+        padding: 0 10px;
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        max-width: 300px;
+        margin: 10px auto;
+    }
+
+    ion-card ion-card-header {
+        white-space: normal;
+    }
+}

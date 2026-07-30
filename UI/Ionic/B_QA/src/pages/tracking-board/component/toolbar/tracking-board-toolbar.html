@@ -1,0 +1,51 @@
+<ion-toolbar>
+    <div left class="segment-container" *ngIf="patientFilterOptions">
+        <ion-segment [(ngModel)]="selectedPatientFilter" (ionChange)="filterChange($event)">
+            <ion-segment-button
+                *ngFor="let filterOption of patientFilterOptions; let idx = index"
+                [value]="filterOption.Code"
+                [disabled]="!filterOption.Code">
+                {{filterOption.Name}} <ng-container *ngIf="idx == 0 && patientsNr">({{patientsNr}})</ng-container>
+            </ion-segment-button>
+        </ion-segment>
+    </div>
+    
+    <ion-buttons right>
+        <button
+            ion-button
+            icon-only
+            clear
+            color="primary"
+            (tap)="dispositionsClicked()"
+            outline
+            [disabled]="!dispoFilterOptions || !dispoFilterOptions.length"
+            [ngClass]="{'selected-filter': selectedDispositionFilter && selectedDispositionFilter != 'All'}">
+            <ion-icon name="pulse-d" class="dispo-icon"></ion-icon>
+            <div>{{globals.getLabel('dispo')}}</div>
+        </button>
+        <button
+            ion-button
+            icon-only
+            clear
+            color="primary"
+            (tap)="areasClicked()"
+            [ngClass]="{'selected-filter': selectedAreasFilter && areaFilterOptions && selectedAreasFilter.length != areaFilterOptions.length}"
+            [disabled]="!areaFilterOptions || !areaFilterOptions.length"
+            outline>
+            <ion-icon name="md-pin" class="location-icon"></ion-icon>
+            <div>{{globals.getLabel('area')}}</div>
+        </button>
+        <button
+            *ngIf="additionalFilters"
+            ion-button
+            icon-only
+            clear
+            color="primary"
+            [ngClass]="{'selected-filter': !(additionalFilters.sort == 'LOSMins' && !additionalFilters.order) || additionalFilters.display}"
+            (tap)="sortingClicked()"
+            outline>
+            <ion-icon class="icon-custom-sort sort-icon"></ion-icon>
+            <div>{{globals.getLabel('sort')}}</div>
+        </button>
+    </ion-buttons>
+</ion-toolbar>

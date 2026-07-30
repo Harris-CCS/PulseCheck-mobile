@@ -1,0 +1,45 @@
+<ion-header>
+    <ion-navbar class="modal-header">
+        <ion-buttons left>
+            <button ion-button (tap)="dismiss()">{{globals.getLabel('close')}}</button>
+        </ion-buttons>
+        <ion-title *ngIf="patient">{{patient.FirstName}} {{patient.LastName}} {{globals.getLabel('comment')}}</ion-title>
+        <ion-buttons right>
+            <button ion-button (tap)="addNewComment()" color="secondary" [disabled]="saveBtnDisabled">{{globals.getLabel('save')}}</button>
+        </ion-buttons>
+    </ion-navbar>
+    <ion-toolbar no-border-top>
+        <ion-segment [(ngModel)]="activeSegment" (ionChange)="segmentChanged($event)">
+            <ion-segment-button value="predefined">
+                {{globals.getLabel('predefined')}}
+            </ion-segment-button>
+            <ion-segment-button value="custom">
+                {{globals.getLabel('custom')}}
+            </ion-segment-button>
+        </ion-segment>
+    </ion-toolbar>
+</ion-header>
+
+<ion-content>
+    <div [ngSwitch]="activeSegment">
+        <ng-container *ngSwitchCase="'custom'">
+                <ion-input type="text"
+                    name="customComment"
+                    placeholder="Custom comment"
+                    [(ngModel)]="customComment"
+                    (ionChange)="onChangeCustomComment($event)"
+                    maxlength="60">
+                </ion-input>
+        </ng-container>
+
+        <ng-container *ngSwitchCase="'predefined'">
+            <ion-list *ngIf="predefinedComments; else loading">
+                <ion-item class="comment" *ngFor="let item of predefinedComments" (tap)="onSelectPredefined(item.Id)" [class.selected]="item.Id===selectedCommentId">
+                    <span class="bullet" [style.background]="item.Style && item.Style.ColorCode != 'A' ? item.Style.ColorValues[0] : inherit"></span>
+                    {{item.Name}}
+                </ion-item>
+            </ion-list>
+			<ng-template #loading><div class="pulse-loading"><ion-spinner></ion-spinner></div></ng-template>
+        </ng-container>
+    </div>
+</ion-content>

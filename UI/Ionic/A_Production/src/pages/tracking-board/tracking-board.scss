@@ -1,0 +1,9 @@
+page-tracking-board {
+    >ion-header.header {
+        background-color: map-get($background, header);
+    }
+
+    header ion-navbar.toolbar .toolbar-background-ios {
+        border: none;
+    }
+}

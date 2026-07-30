@@ -1,0 +1,18 @@
+<ion-content>
+    <simple-order-list
+        [listName]="globals.getLabel('mostUsed')"
+        [hasSearch]="true"
+        [selectedItems]="selectedItems"
+        [items]="orders">
+    </simple-order-list>
+    <button
+        class="toast-button"
+        color="secondary"
+        ion-button
+        block
+        (tap)="onCreateOrderClicked()"
+        [ngClass]="{'show-toast-button': selectedItems.length}">
+        {{globals.getLabel('createOrder')}}
+    </button>
+</ion-content>
+    

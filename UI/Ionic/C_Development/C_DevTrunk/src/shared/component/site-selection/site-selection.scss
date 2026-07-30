@@ -1,0 +1,14 @@
+site-selection {
+    display: block;
+
+    .loader .input-wrapper ion-label {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.6rem;
+
+        ion-spinner {
+            margin-right: 10px;
+        }
+    }
+}

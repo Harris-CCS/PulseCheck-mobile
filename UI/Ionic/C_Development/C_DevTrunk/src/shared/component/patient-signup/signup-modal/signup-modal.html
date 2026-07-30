@@ -1,0 +1,56 @@
+<ion-header>
+    <ion-navbar>
+        <ion-buttons left>
+            <button
+                ion-button
+                (click)="dismiss()">
+                {{globals.getLabel('close')}}
+            </button>
+        </ion-buttons>
+        <ion-title>{{patientName}}</ion-title>
+    </ion-navbar>
+</ion-header>
+
+<ion-content>
+    <ion-list *ngIf="canRegisterTime">
+        <ion-item>
+            <ion-label>{{userName}} {{globals.getLabel('sawPatient')}}</ion-label>
+        </ion-item>
+        <ion-item>
+            <ion-label>{{globals.getLabel('startTime')}}</ion-label>
+            <ion-datetime
+                displayFormat="HH:mm"
+                pickerFormat="HH:mm"
+                [(ngModel)]="date">
+            </ion-datetime>
+        </ion-item>
+        <ion-item>
+            <ion-label>{{globals.getLabel('startDate')}}</ion-label>
+            <ion-datetime
+                displayFormat="DDD MMM D, YYYY"
+                pickerFormat="MM/DD/YYYY"
+                [(ngModel)]="date">
+            </ion-datetime>
+        </ion-item>
+    </ion-list>
+    <ion-list radio-group [(ngModel)]="roleId" (ionChange)="onRoleChanged()">
+        <ion-list-header>{{globals.getLabel('role')}}</ion-list-header>
+        <ion-item *ngFor="let role of availableRoles">
+            <ion-label>{{role.description}}</ion-label>
+            <ion-radio [value]="role.id" color="secondary"></ion-radio>
+        </ion-item>
+    </ion-list>
+    <ion-buttons >
+        <button ion-button color="secondary" (click)="assign()">
+            <ng-container *ngIf="takeover; else signup">
+                {{globals.getLabel('takeover')}}
+            </ng-container>
+            <ng-template #signup>
+                {{globals.getLabel('signUp')}}
+            </ng-template>
+        </button>
+        <ng-container *ngIf="takeover">
+            <div>{{globals.getLabel('from')}} {{assignedProvider}}</div>
+        </ng-container>
+    </ion-buttons>
+</ion-content>

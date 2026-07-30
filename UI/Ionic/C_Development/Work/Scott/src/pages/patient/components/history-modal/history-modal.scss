@@ -1,0 +1,60 @@
+history-modal {
+    color: map-get($colors, dark);
+
+    .modal-title {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        span {
+            color: #000;
+            
+            ion-icon {
+                transform: rotate(90deg);
+            }
+        }
+    }
+
+    .item-title{
+        color: map-get($colors, gray);
+    }
+
+    .history-diagnosis .item-title{
+        font-size: 13px;
+    }
+
+    .history-description + .history-diagnosis{
+        margin-top: 15px;
+    }
+
+    ion-content ion-list ion-item.isMostRecent.item-block {
+        border: solid 2px #464545 !important;
+        padding-top: 12px;
+
+        &:after {
+            content: 'current visit';
+            position: absolute;
+            right: -2px;
+            top: -2px;
+            background: #464545;
+            color: #ffffff;
+            padding: 4px 8px;
+            font-size: 1.4rem;
+        }
+
+        .item-inner {
+            border: none;
+        }
+    }
+
+    ion-navbar.modal-header{
+        background: map-get($background, header);
+        height: 46px;
+        min-height: 46px;
+
+        ion-buttons{
+            margin-top: 3px;
+            margin-left: 13px;
+        }
+    }
+}

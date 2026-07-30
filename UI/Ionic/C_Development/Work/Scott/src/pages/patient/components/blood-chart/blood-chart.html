@@ -1,0 +1,10 @@
+<div class="pulse-chart">
+    <div class="chartWrapper" (touchstart)="move($event);" (touchmove)="move($event);">
+        <div class="chartAreaWrapper" #scrollContainer>
+            <div class="chartAreaWrapper2" [style.width.px]='chartWidth'>
+                <canvas #chartCanvas height="160"></canvas>
+            </div>
+        </div>
+        <canvas #YCanvas class="ycanvas"></canvas>
+    </div>
+</div>

@@ -1,0 +1,67 @@
+<ion-searchbar
+    *ngIf="hasSearch"
+    [(ngModel)]="searchStr"
+    [showCancelButton]="shouldShowCancel"
+    (ionInput)="onSearch($event)">
+</ion-searchbar>
+<ng-container *ngIf="displayItems; else loading_message">
+    <ion-list class="margin-bottom" *ngIf="displayItems.length; else no_data">
+        <ion-item *ngFor="let item of displayItems">
+            <ion-label>
+                <div class="label-content">
+                    <div class="wrapper">
+                        {{item.Name}}
+                        <div class="order-details" *ngIf="!nonMedList">
+                            <span class="dose" *ngIf="item.Dose || item.DefaultDose">
+                                {{globals.getLabel('dose')}}:
+                                <span class="dose-value">
+                                    {{item.Dose || item.DefaultDose}} {{item.Unit || item.DefaultUnit}};
+                                </span>
+                            </span>
+                            {{item.Route || item.DefaultRoute}}
+                        </div>
+                    </div>
+                    <button *ngIf="item.dirty" ion-button icon-only clear small (tap)="editItem(item)">
+                        <ion-icon name="md-create"></ion-icon>
+                    </button>
+                </div>
+                <div class="extra-info" *ngIf="item.hasExtraInfo">
+                    <button
+                        ion-button
+                        clear
+                        small
+                        *ngIf="item.Interactions.length || item.Reactions.length"
+                        (tap)="showInteractions($event, item)">
+                        <div class="interaction-dot" *ngIf="item.Interactions.length">M</div>
+                        <div class="interaction-dot allergy" *ngIf="item.Reactions.length">A</div>
+                        {{globals.getLabel('interactions')}} <span class="dots">...</span>
+                    </button>
+                    <button
+                        ion-button
+                        clear
+                        small
+                        *ngIf="item.Components.length > 1"
+                        (tap)="showComponents($event, item)">
+                        <div class="interaction-dot components">i</div>
+                        {{globals.getLabel('components')}} <span class="dots">...</span>
+                    </button>
+                </div>
+            </ion-label>
+            <ion-checkbox
+                color="secondary"
+                [(ngModel)]="item.selected"
+                (ionChange)="toggleItem(item)">
+            </ion-checkbox>
+        </ion-item>
+    </ion-list>
+    <ng-template #no_data>
+        <div class="no-results">{{globals.getLabel('noOrders')}}</div>
+    </ng-template>
+</ng-container>
+
+<ng-template #loading_message>
+    <div class="pulse-loading">
+        <ion-spinner></ion-spinner>
+        {{loadingMessage}} {{listName}} ...
+    </div>
+</ng-template>

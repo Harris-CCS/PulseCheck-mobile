@@ -1,0 +1,27 @@
+<ion-grid>
+    <ng-container *ngFor="let time of dates; let i=index">
+        <ion-row class="row-values" [class.latest]="(order == 'desc' && i==0) || (order == 'asc' && i == (dates.length-1))" [class.row-gray]="i%2 == 0">
+            <ng-container *ngFor="let value of vitals[time]; let j=index">
+                <ion-col [class.col-date]="j==0">
+                    <ng-container *ngIf="value; else no_data">
+                        <div class="row-date">
+                            <ng-container *ngIf="j==0; else empty_date">
+                                <ng-container *ngIf="dates[i] | isToday; else otherDay">{{dates[i] | date:'HH:mm'}}</ng-container>
+                                <ng-template #otherDay>{{dates[i] | date:'EEE HH:mm'}}</ng-template>
+                            </ng-container>
+                            <ng-template #empty_date>&nbsp;</ng-template>
+                        </div>
+                    </ng-container>
+                    <ng-template #no_data>
+                        <div class="row-date">&nbsp;</div>
+                    </ng-template>
+                    <div class="row-sign">{{gridOptions.types[j].label}}</div>
+                    <div class="sign-{{value && value.style}}">
+                        {{value && value.value || '-'}}
+                        <ng-container *ngIf="value && value.secondValue">({{value.secondValue}})</ng-container>
+                    </div>
+                </ion-col>
+            </ng-container>
+        </ion-row>
+    </ng-container>
+</ion-grid>

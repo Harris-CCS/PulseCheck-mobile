@@ -1,0 +1,57 @@
+vitals-boxes {
+    .boxes{
+        display: flex;
+    }
+
+    .box{
+        background: map-get($background, gray10 );
+        padding: 2px;
+        min-height: 60px;
+        min-width: 60px;
+        display: flex;
+        justify-content: center; /* center items horizontally, in this case */
+        align-items: center;
+        color: #373737;
+        text-transform: uppercase;
+        font-size: 1.3rem;
+        flex: 1;
+        
+        & + .box{
+            margin-left: 5px;
+        }
+
+        .box-label{
+            opacity: .7;
+        }
+        span{
+            font-size: 1.9rem;
+            line-height: 1.9rem;
+            
+            & + span{
+                text-align: center;
+            }
+        }
+
+        .bottom-border{
+            border-bottom: solid 1px #373737;
+        }
+    }
+
+    .box-content{
+        display: flex;        
+        flex-direction: column;
+    }
+
+    .box-R{
+        background: map-get($background, red );
+        color: #ffffff;
+
+        span{
+            color: #ffffff;
+        }
+    }
+
+    .box-Y{
+        background: map-get($background, yellow);
+    }
+}

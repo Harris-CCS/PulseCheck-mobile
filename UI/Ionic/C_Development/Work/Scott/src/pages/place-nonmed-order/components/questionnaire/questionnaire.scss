@@ -1,0 +1,46 @@
+questionnaire ion-list.list {
+    margin-bottom: 0;
+
+    .query.other ion-item.item-block {
+        min-height: 2em;
+
+        .item-inner .input-wrapper {
+            ion-select {
+                max-width: 100%;
+                width: 100%;
+                padding: 8px 8px 8px 0;
+            }
+
+            ion-input input.text-input {
+                margin: 8px 8px 8px 0;
+            }
+        }
+
+        &.item-ios .item-inner {
+            border-bottom: 0.55px solid #c8c7cc;
+        }
+
+        &.item-md .item-inner {
+            border-bottom: 0.55px solid #dedede;
+        }
+
+        &.item-input:last-child {
+            border-bottom: none;
+            box-shadow: none !important;
+        }
+    }
+
+    ion-item.item-block.instruction-query .item-inner .input-wrapper {
+        flex-flow: column nowrap;
+        align-items: flex-start;
+
+        ion-label {
+            white-space: normal;
+            flex: 0 auto;
+        }
+
+        .instruction {
+            margin-top: 0;
+        }
+    }
+}

@@ -1,0 +1,33 @@
+<ion-content>
+    <div class="content" *ngIf="patient">
+        <patient-toolbar [onPatient]="patient" [userInfo]="userInfo" [locationBusy]="locationBusy" [rolePriorities]="rolePriorities"></patient-toolbar>
+
+        <section>
+            <ion-label class="section-title">{{globals.getLabel('complaints')}}</ion-label>
+            <ng-container *ngIf="patient.Complaint && patient.Complaint.Name; else no_data">
+                {{patient.Complaint.Name}}
+            </ng-container>
+            <ng-template #no_data>
+                 {{globals.getLabel('noComplaint')}}
+            </ng-template>
+        </section>
+        <hr/>
+        <section class="no-LR-padding">
+            <ion-label  class="section-title">{{globals.getLabel('comments')}}</ion-label>
+            <patient-comments [patientDetails]="patientDetails$|async" [predefinedComments]="predefinedComments$|async" (realoadComments)="onRealoadComments($event)"></patient-comments>            
+        </section>
+        <hr/>
+        <section *ngIf="lastSignature || expiredSignature">
+            <ion-label  class="section-title">{{globals.getLabel('digitalSignatures')}}</ion-label>
+            <ng-container *ngIf="lastSignature && lastSignature.Date">
+                <span class="signed-by">{{lastSignature.User.FirstName}} {{lastSignature.User.LastName}}</span>
+                <div class="signature" [class.signature--expired]='expiredSignature'>
+                    <ion-icon class="icon-custom-approved signature__icon"></ion-icon> {{lastSignature.Date| date:'EEE MMM d, y HH:mm'}}
+                </div>
+            </ng-container>
+            <div *ngIf="expiredSignature">
+                <button ion-button color="secondary" clear (tap)="signChart()">{{globals.getLabel('sign')}}</button>
+            </div>
+        </section>
+    </div>
+</ion-content>

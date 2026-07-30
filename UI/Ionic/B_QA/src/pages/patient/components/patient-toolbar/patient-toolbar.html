@@ -1,0 +1,36 @@
+<!-- Generated template for the PatientToolbarComponent component -->
+<div class="toolbar__container" *ngIf="patient">
+    <div class="location__container"  (tap)="onLocationClick()">
+		<div class="item-label">{{globals.getLabel('area')}}</div>
+		<div class="item-details">{{patient.Ward}} {{patient.Bed}}</div>
+		<div class="item-hold">{{patient.Ward2}}</div>
+    </div>
+    <patient-signup [patient]="patient" [userInfo]="userInfo" [rolePriorities]="rolePriorities" class="providers-wrapper"></patient-signup>
+</div>
+<div class="tab-actions" *ngIf="patient">
+    <div (tap)=showHistoryPopup($event) class="tab-action" [class.disabled]="viewHistoryBtn.disabled">
+         {{globals.getLabel('view')}}
+        <div class="action-label">
+            {{globals.getLabel('visitHistory')}}
+        </div>
+    </div>
+    <div (tap)=showAllergiesMedicationsPopup($event) class="tab-action">
+        {{globals.getLabel('view')}}
+        <div class="action-label">
+            {{globals.getLabel('allergies')}}/<br>
+            {{globals.getLabel('medications')}}
+        </div>
+    </div>
+    <div class="tab-action tab-action--green" (tap)="onNewOrderClicked()">
+        {{globals.getLabel('newOrder')}}
+        <div class="action-label">
+            {{globals.getLabel('med')}}
+        </div>
+    </div>
+    <div class="tab-action tab-action--green" (tap)="onNewNonMedOrderClicked()">
+         {{globals.getLabel('newOrder')}}
+        <div class="action-label">
+             {{globals.getLabel('nonMed')}}
+        </div>
+    </div>
+</div>

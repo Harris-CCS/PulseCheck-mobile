@@ -1,0 +1,8 @@
+.collapsible-list{
+    position: relative;
+    height: 100%;
+
+    &.enable-animate >* {
+        transition: transform 300ms linear;
+    }
+}

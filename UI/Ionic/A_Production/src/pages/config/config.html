@@ -1,0 +1,62 @@
+<ion-header>
+	<ion-toolbar>
+		<ion-buttons left *ngIf="editMode">
+			<button ion-button (click)="dismiss()">
+				Close
+			</button>
+		</ion-buttons>
+		<ion-title text-center>
+			Configuration
+		</ion-title>
+	</ion-toolbar>
+</ion-header>
+
+<ion-content class="main">
+	<ion-list>
+		<ion-list-header>
+			Security
+		</ion-list-header>
+		<button ion-item (click)="onPinClicked()">
+			<ion-label color="secondary">
+				{{pinRegistered ? 'CHANGE' : 'ENROLL'}} PIN CODE
+			</ion-label>
+		</button>
+		<ion-item *ngIf="fingerprintAvailable">
+			<ion-label>
+				Biometrics
+			</ion-label>
+			<ion-toggle
+				[(ngModel)]="hasFingerprint"
+				color="secondary"
+				(ionChange)="toggleFingerprint()">
+			</ion-toggle>
+		</ion-item>
+		<ion-list-header *ngIf="editMode">
+			Setup
+		</ion-list-header>
+		<button ion-item *ngIf="editMode" (click)="onURLClicked()">
+			<ion-label color="secondary">
+				CHANGE SERVER URL
+				<p>{{currentServerURL}}</p>
+			</ion-label>
+		</button>
+		<ng-container *ngIf="friendlyName">
+			<ion-list-header>
+				{{globals.getLabel('friendlyName')}}
+			</ion-list-header>
+			<ion-item>
+				{{friendlyName}}
+			</ion-item>
+		</ng-container>
+		<ion-buttons text-center>
+			<button
+				ion-button
+				color="secondary"
+				(click)="onContinue()"
+				[disabled]="!pinRegistered"
+				*ngIf="!editMode">
+				Continue
+			</button>
+		</ion-buttons>
+	</ion-list>
+</ion-content>

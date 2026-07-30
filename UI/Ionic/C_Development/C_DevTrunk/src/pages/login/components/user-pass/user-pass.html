@@ -1,0 +1,44 @@
+<div class="container">
+  <ion-card>
+    <div class="logo">
+      <img src="assets/img/logo_pulsecheck.svg"/>
+    </div>
+    <form #loginForm="ngForm">
+        <ion-list>
+          <ion-item>
+            <ion-label floating>Username</ion-label>
+            <ion-input
+              type="text"
+              name="username"
+              required
+              [(ngModel)]="username"
+              minlength="1">
+            </ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-label floating>Password</ion-label>
+            <ion-input 
+              type="password"
+              name="password"
+              required
+              [(ngModel)]="password"
+              minlength="1">
+            </ion-input>
+          </ion-item>
+        </ion-list>
+
+        <div class="button-wrapper">
+          <button
+            ion-button
+            (click)="loginUser()"
+            [disabled]="!loginForm.valid || disableResend"
+            color="secondary">
+            Login 
+          </button>
+          <ion-spinner *ngIf="disableResend"></ion-spinner>
+        </div>
+      </form>
+  </ion-card>
+  <a class="configure-server" (click)="onConfigureServer()">Configure server</a>
+</div>

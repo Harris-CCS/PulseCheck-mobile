@@ -1,0 +1,132 @@
+<ion-content>
+    <ng-container *ngIf="results; else loading_message">
+        <ion-list class="lab-results-select-all" *ngIf="canPostToChart">
+            <ion-item>
+                <ion-label>{{globals.getLabel('selectAll')}}</ion-label>
+                <ion-checkbox
+                    color="secondary"
+                    [(ngModel)]="allSelected"
+                    (tap)="selectAllClicked()">
+                </ion-checkbox>
+            </ion-item>
+        </ion-list>
+        <ion-list class="margin-bottom" *ngIf="results.length; else no_data" pulse-collapsible-list collapsibleItemCls="result-group" [collapsedIndex]="collapsedData">
+            <ng-container *ngFor="let result of results; let i = index;">
+                <div class="result-wrapper">
+                    <ion-item class="result-header" (tap)="toggleList(result, $event, i)">
+                        <div
+                            class="result-code"
+                            [ngClass]="{'critical': result.hasCritical, 'abnormal': result.hasAbnormal}">
+                            <span>{{result.Name}}</span>
+                        </div>
+                        <div class="subtext light">
+                            {{result.ObservationDate | date:'EEE MMM d, y, HH:mm'}}
+                        </div>
+                        <ion-icon
+                            name="md-done-all"
+                            item-end
+                            color="secondary"
+                            *ngIf="result.allSelected"
+                            class="all-selected">
+                        </ion-icon>
+                        <ion-icon
+                            name="md-warning"
+                            item-end
+                            *ngIf="result.hasCritical"
+                            class="critical">
+                        </ion-icon>
+                        <ion-icon
+                            name="ios-arrow-down"
+                            item-end *ngIf="!result.show">
+                        </ion-icon>
+                        <ion-icon
+                            name="ios-arrow-up"
+                            item-end *ngIf="result.show">
+                        </ion-icon>
+                    </ion-item>
+                    <div class="result-group">
+                        <ng-container *ngIf="result.show">
+                            <ion-item *ngFor="let component of result.Components">
+                                <ion-label>
+                                    <ng-container *ngIf="component.Fields; else notes">
+                                        <div
+                                            class="result-value">
+                                            <span>
+												<span *ngIf="component.Fields.Name">
+													{{component.Fields.Name + ':'}}
+													<span *ngIf="component.Fields.Result"
+														  class="field-result"
+														  [ngClass]="{'critical': component.IsCritical, 'abnormal': component.IsAbnormal}">
+														<b innerHTML="{{component.Fields.Result}}"></b> {{component.Fields.Flag}}
+													</span>
+												</span>
+												<span *ngIf="!component.Fields.Name && component.Fields.Result; else notes"
+													  class="field-result"
+													  [ngClass]="{'critical': component.IsCritical, 'abnormal': component.IsAbnormal}">
+													<span innerHTML="{{component.Fields.Result}}"></span> {{component.Fields.Flag}}
+												</span>
+                                            </span>
+                                        </div>
+                                        <div class="subtext light">
+                                            <span class="range">{{component.Fields.Range}}</span> {{component.Fields.Units}}
+                                        </div>
+                                        <div class="subtext light">
+                                            {{component.Fields.Date | date:'EEE MMM d, y, HH:mm'}}
+                                        </div>
+                                    </ng-container>
+                                    <ng-template #notes>{{component.Notes}}</ng-template>
+                                </ion-label>
+                                <ion-checkbox
+                                    [disabled]="!component.CanPostToChart"
+                                    [(ngModel)]="component.selected"
+                                    [color]="component.CanPostToChart ? 'secondary' : 'gray'"
+                                    (ionChange)="checkBoxChange(component.selected, result)"
+                                    (tap)="checkBoxClicked(component, component.LastLineNum)">
+                                </ion-checkbox>
+
+                                <ion-icon
+                                    name="md-arrow-down"
+                                    [ngClass]="{'critical': component.IsCritical, 'abnormal': component.IsAbnormal}"
+                                    item-end
+                                    *ngIf="component.Fields.Flag == 'L' || component.Fields.Flag == 'LL'">
+                                </ion-icon>
+                                <ion-icon
+                                    name="md-arrow-up"
+                                    [ngClass]="{'critical': component.IsCritical, 'abnormal': component.IsAbnormal}"
+                                    item-end
+                                    *ngIf="component.Fields.Flag == 'H' || component.Fields.Flag == 'HH'">
+                                </ion-icon>
+                                <ion-icon
+                                    name="md-warning"
+                                    item-end
+                                    class="critical"
+                                    *ngIf="component.IsCritical">
+                                </ion-icon>
+                            </ion-item>
+                        </ng-container>
+                    </div>
+                </div>
+            </ng-container>
+        </ion-list>
+        <ng-template #no_data>
+            <div class="no-results">{{globals.getLabel('noResults')}}</div>
+        </ng-template>
+    </ng-container>
+
+    <ng-template #loading_message>
+        <div class="pulse-loading">
+            <ion-spinner></ion-spinner>
+            {{globals.getLabel('loadingLabResults')}}
+        </div>
+    </ng-template>
+
+    <button
+        class="toast-button"
+        color="secondary"
+        ion-button
+        block
+        (tap)="postToChart()"
+        [ngClass]="{'show-toast-button': selectedValues.length}">
+        {{globals.getLabel('postToChart')}}
+    </button>
+</ion-content>

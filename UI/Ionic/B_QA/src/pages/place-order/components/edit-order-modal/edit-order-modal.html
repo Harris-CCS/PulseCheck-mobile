@@ -1,0 +1,300 @@
+<ion-header class="pulse-modal-header light">
+    <ion-navbar>
+        <ion-buttons left>
+            <button
+                ion-button
+                (tap)="onCancelClicked()">
+                {{globals.getLabel('cancel')}}
+            </button>
+        </ion-buttons>
+        <ion-title>{{order.Name}}</ion-title>
+        <ion-buttons right>
+            <button
+                ion-button
+                *ngIf="editOrderForm.valid"
+                (tap)="onOkClicked()"
+                color="secondary">
+                {{globals.getLabel('ok')}}
+            </button>
+        </ion-buttons>
+    </ion-navbar>
+</ion-header>
+    
+<ion-content>
+    <form #editOrderForm="ngForm">
+        <ion-list>
+            <ion-list-header>
+                {{globals.getLabel('fillInMedOrder')}}
+            </ion-list-header>
+            
+            <!-- dose fields -->
+            <div class="input-selector-group" *ngIf="fieldAuth.dosage.present">
+                <ion-item class="group-label">
+                    {{globals.getLabel('dosage')}}
+                </ion-item>
+                <ion-item class="input-item field-item reset-space">
+                    <ion-label
+                        color="gray2"
+                        floating
+                        [ngClass]="{'mandatory': fieldAuth.dosage.required}">
+                        {{globals.getLabel('dose')}}
+                    </ion-label>
+                    <ion-input
+                        name="dose"
+                        [(ngModel)]="dose"
+                        [required]="fieldAuth.dosage.required">
+                    </ion-input>
+                </ion-item>
+                <ion-item class="field-item reset-space">
+                    <ion-label
+                        color="gray2"
+                        floating
+                        [ngClass]="{'mandatory': fieldAuth.dosage.required}">
+                        {{globals.getLabel('unit')}}
+                    </ion-label>
+                    <ion-select
+                        [(ngModel)]="unit"
+                        name="unit"
+                        [required]="fieldAuth.dosage.required">
+                        <ion-option
+                            *ngFor="let option of availableUnits"
+                            [value]="option.Value">
+                            {{option.Text}}
+                        </ion-option>
+                    </ion-select>
+                </ion-item>
+            </div>
+    
+            <!-- rate fields -->
+
+            <!-- !!!!! Might need this in a future version !!!!! -->
+
+            <!-- <div class="input-selector-group" *ngIf="fieldAuth.rate.present">
+                <ion-item class="group-label">
+                    {{globals.getLabel('rate')}}
+                </ion-item>
+                <ion-item class="input-item field-item reset-space">
+                    <ion-label color="gray2" floating>
+                        {{globals.getLabel('rate')}}
+                    </ion-label>
+                    <ion-input
+                        [(ngModel)]="rate"
+                        name="rate"
+                        [required]="fieldAuth.rate.required">
+                    </ion-input>>
+                </ion-item>
+                <ion-item class="field-item reset-space">
+                    <ion-label color="gray2" floating>
+                        {{globals.getLabel('unit')}}
+                    </ion-label>
+                    <ion-select
+                        [(ngModel)]="rateUnit"
+                        name="rateUnit"
+                        [required]="fieldAuth.rate.required">
+                        <ion-option
+                            *ngFor="let option of availableRateUnits"
+                            [value]="option.Value">
+                            {{option.Text}}
+                        </ion-option>
+                    </ion-select>
+                </ion-item>
+            </div> -->
+    
+            <!-- Routes -->
+            <ion-item class="reset-space" *ngIf="fieldAuth.route.present">
+                <ion-label
+                    color="gray2"
+                    floating
+                    [ngClass]="{'mandatory': fieldAuth.route.required}">
+                    {{globals.getLabel('route')}}
+                </ion-label>
+                <ion-select
+                    [(ngModel)]="route"
+                    [required]="fieldAuth.route.required"
+                    name="route">
+                    <ion-option
+                        *ngFor="let option of availableRoutes"
+                        [value]="option.Value">
+                        {{option.Text}}
+                    </ion-option>
+                </ion-select>
+            </ion-item>
+    
+            <!-- Schedule -->
+            <ng-container *ngIf="fieldAuth.schedule.present">
+                <ion-item
+                    *ngIf="scheduleOptions.length; else free_text"
+                    class="reset-space">
+                    <ion-label
+                        color="gray2"
+                        floating
+                        [ngClass]="{'mandatory': fieldAuth.schedule.required}">
+                        {{globals.getLabel('schedule')}}
+                    </ion-label>
+                    <ion-select
+                        [(ngModel)]="schedule"
+                        [required]="fieldAuth.schedule.required"
+                        name="schedule">
+                        <ion-option
+                            *ngFor="let option of scheduleOptions"
+                            [value]="option.Value">
+                            {{option.Text}}
+                        </ion-option>
+                    </ion-select>
+                </ion-item>
+                <ng-template #free_text>
+                    <ion-item class="reset-space">
+                        <ion-label
+                            color="gray2"
+                            floating
+                            [ngClass]="{'mandatory': fieldAuth.schedule.required}">
+                            {{globals.getLabel('schedule')}}
+                        </ion-label>
+                        <ion-input
+                            [(ngModel)]="schedule"
+                            [required]="fieldAuth.schedule.required"
+                            name="schedule"></ion-input>
+                    </ion-item>
+                </ng-template>
+            </ng-container>
+    
+            <!-- Repeat -->
+            <ion-item class="reset-space" *ngIf="fieldAuth.repeat.present && order.isQuickListType">
+                <ion-label
+                    color="gray2"
+                    floating
+                    [ngClass]="{'mandatory': fieldAuth.repeat.required}">
+                    {{globals.getLabel('repeat')}}
+                </ion-label>
+                <ion-input
+                    [(ngModel)]="repeat"
+                    [required]="fieldAuth.repeat.required"
+                    name="repeat"></ion-input>
+            </ion-item>
+    
+            <!-- Indication -->
+            <ion-item
+                *ngIf="order.HasIndication && indicationOptions.length && fieldAuth.indication.present"
+                class="reset-space">
+                <ion-label
+                    color="gray2"
+                    floating
+                    [ngClass]="{'mandatory': fieldAuth.indication.required}">
+                    {{globals.getLabel('indication')}}
+                </ion-label>
+                <ion-select
+                    [(ngModel)]="indication"
+                    [required]="fieldAuth.indication.required"
+                    name="indication">
+                    <ion-option
+                        *ngFor="let option of indicationOptions"
+                        [value]="option.Value">
+                        {{option.Text}}
+                    </ion-option>
+                </ion-select>
+            </ion-item>
+
+            <!-- Overrides -->
+            <div *ngIf="(interactions.length || reactions.length) && fieldAuth.rationale.present" class="overrides-container">
+                <ion-list-header>
+                    {{globals.getLabel('allergyAndMedOverrides')}}
+                </ion-list-header>
+        
+                <!-- Medication overrides -->
+                <div *ngIf="interactions.length" class="overrides-wrapper">
+                    <div class="overrides" *ngFor="let interaction of interactions; let i=index">
+                        <div class="override-drug">
+                            <div class="interaction-dot">M</div>
+                            <span [ngClass]="{'mandatory': fieldAuth.rationale.required}">
+                                {{interaction.drug}} - <span class="interaction">{{interaction.interaction}}</span>
+                            </span>
+                        </div>
+                        <ion-item class="reset-space">
+                            <ion-label color="gray2" floating>
+                                {{globals.getLabel('medicationOverride')}}
+                            </ion-label>
+                            <ion-input 
+                                [name]="'freeText' + i"
+                                (ionChange)="onFreeText()"
+                                [required]="fieldAuth.rationale.required && !interaction.override.Overrides.length"
+                                [(ngModel)]="interaction.availableOverrideOptions.freeTextOverride">
+                            </ion-input>
+                        </ion-item>
+                        <ion-item *ngFor="let option of interaction.availableOverrideOptions; let idx = index" class="pulse-checkbox">
+                            <ion-label>{{option.Text}}</ion-label>
+                            <ion-checkbox
+                                color="secondary"
+                                (ionChange)="onSelect(option, interaction)"
+                                [name]="'checkbox' + i + idx"
+                                [required]="fieldAuth.rationale.required && !interaction.override.Overrides.length && !interaction.availableOverrideOptions.freeTextOverride"
+                                [(ngModel)]="option.selected">
+                            </ion-checkbox>
+                        </ion-item>
+                        <ion-item-divider class="apply-to-all" *ngIf="interaction.override.hasApplyToAll">
+                            <ion-label>Apply to all</ion-label>
+                            <ion-checkbox
+                                color="secondary"
+                                [ngModelOptions]="{standalone: true}"
+                                [(ngModel)]="interaction.override.ApplyToAll">
+                            </ion-checkbox>
+                        </ion-item-divider>
+                    </div>
+                </div>
+        
+                <!-- Allergy overrides -->
+                <div *ngIf="reactions.length" class="overrides-wrapper">
+                    <div class="overrides" *ngFor="let reaction of reactions; let i=index">
+                        <div class="override-drug">
+                            <div class="interaction-dot allergy">A</div>
+                            <span [ngClass]="{'mandatory': fieldAuth.rationale.required}">{{reaction.drug}}</span>
+                        </div>
+                        <ion-item class="reset-space">
+                            <ion-label color="gray2" floating>
+                                {{globals.getLabel('allergyOverride')}}
+                            </ion-label>
+                            <ion-input
+                                [name]="'allergyFreeText' + i"
+                                (ionChange)="onFreeText()"
+                                [required]="fieldAuth.rationale.required && !reaction.override.Overrides.length"
+                                [(ngModel)]="reaction.availableOverrideOptions.freeTextOverride">
+                            </ion-input>
+                        </ion-item>
+                        <ion-item *ngFor="let option of reaction.availableOverrideOptions" class="pulse-checkbox">
+                            <ion-label>{{option.Text}}</ion-label>
+                            <ion-checkbox
+                                color="secondary"
+                                [name]="'allergyCheckbox' + i + idx"
+                                (ionChange)="onSelect(option, reaction)"
+                                [required]="fieldAuth.rationale.required && !reaction.override.Overrides.length && !reaction.availableOverrideOptions.freeTextOverride"
+                                [(ngModel)]="option.selected">
+                            </ion-checkbox>
+                        </ion-item>
+                        <ion-item class="apply-to-all" *ngIf="reaction.override.hasApplyToAll">
+                            <ion-label>Apply to all</ion-label>
+                            <ion-checkbox
+                                color="secondary"
+                                [ngModelOptions]="{standalone: true}"
+                                [(ngModel)]="reaction.override.ApplyToAll">
+                            </ion-checkbox>
+                        </ion-item>
+                    </div>
+                </div>
+            </div>
+    
+            <!-- Notes -->
+            <ion-item class="reset-space" *ngIf="fieldAuth.notes.present">
+                <ion-label
+                    floating
+                    color="gray2"
+                    [ngClass]="{'mandatory': fieldAuth.notes.required}">
+                    {{globals.getLabel('notes')}}
+                </ion-label>
+                <ion-textarea
+                    name="notes"
+                    [required]="fieldAuth.notes.required"
+                    [(ngModel)]="notes">
+                </ion-textarea>
+            </ion-item>
+        </ion-list>
+    </form>
+</ion-content>

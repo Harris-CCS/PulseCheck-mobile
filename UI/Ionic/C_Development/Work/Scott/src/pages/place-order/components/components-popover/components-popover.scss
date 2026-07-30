@@ -1,0 +1,24 @@
+ion-modal.components-popover components-popover ion-list.list {
+    margin-bottom: 5px;
+
+    ion-item.item-block {
+        border: none;
+        padding-left: 20px;
+
+        .item-inner {
+            border: none;
+        }
+
+        ion-label {
+            white-space: normal;
+            word-break: break-all;
+            color: map-get($background, gray17);
+
+            .wrapper .content {
+                font-size: 1.4rem;
+                margin-top: 3px;
+                font-weight: map-get($font-weights, normal);
+            }
+        }
+    }
+}

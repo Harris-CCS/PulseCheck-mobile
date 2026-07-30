@@ -1,0 +1,9 @@
+<ion-list *ngIf="_sites">
+    <ion-list-header>{{globals.getLabel('currentSite')}}</ion-list-header>
+    <button ion-item full *ngIf="_sites.length > 1" clear (click)="showSites()">{{selectedSite?.Name}}</button>
+    <ion-item *ngIf="_sites.length == 1">{{selectedSite?.Name}}</ion-item>
+    <ion-item class="loader" *ngIf="!autoShow && !_sites.length">
+        <ion-spinner name="crescent"></ion-spinner>
+        {{globals.getLabel('loadingSites')}}
+    </ion-item>
+</ion-list>

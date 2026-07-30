@@ -1,0 +1,66 @@
+vitals-grid {
+    .grid{
+        padding: 0;
+        border-bottom: solid 1px map-get($background, gray11);
+    }
+    .row-date{
+        color: map-get($background , gray8 );
+        font-weight: map-get($font-weights, light);
+        padding: 7px 0;
+    }
+
+    .col-date{
+        min-width: 95px;
+    }
+
+
+    .row-values{        
+        align-items: flex-end;
+        .col +.col {
+            border-left: solid 1px map-get($background, gray11);
+        }
+    }
+
+    .row-sign{
+        color: map-get($background, gray8);
+        text-transform: uppercase;
+        font-size: 1.2rem;
+    }
+
+    .row-gray{
+        background: map-get($background, gray13);
+    }
+
+    .sign-R{
+        color : map-get($status-colors, critical);
+    }
+
+    .sign-Y{
+        color : map-get($status-colors, abnormal);
+    }
+
+    .latest{
+        position: relative;
+
+        &::after{
+            content: 'latest values';
+            position: absolute;
+            right: 0;
+            top:0;
+            background: map-get($background, gray5 );
+            color: map-get($colors, white );
+            padding: 4px 8px;
+            
+        }
+        &::before{
+            border: solid 2px map-get($background, gray5 );
+            z-index: 1;
+            position: absolute;
+            right: 0;
+            top:0;
+            bottom: 0;
+            left: 0;
+            content: ' ';
+        }
+    }
+}

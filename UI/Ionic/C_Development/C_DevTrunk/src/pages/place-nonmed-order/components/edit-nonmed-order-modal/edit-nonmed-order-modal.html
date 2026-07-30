@@ -1,0 +1,29 @@
+<ion-header class="pulse-modal-header light">
+    <ion-navbar>
+        <ion-buttons left>
+            <button
+                ion-button
+                (tap)="onCancelClicked()">
+                {{globals.getLabel('cancel')}}
+            </button>
+        </ion-buttons>
+        <ion-title>{{order.Name}}</ion-title>
+        <ion-buttons right>
+            <button
+                ion-button
+                *ngIf="servicesList.valid && selectedServicesCount > 0"
+                (tap)="onOkClicked()"
+                color="secondary">
+                {{globals.getLabel('ok')}}
+            </button>
+        </ion-buttons>
+    </ion-navbar>
+</ion-header>
+    
+<ion-content>
+    <services-list
+        #servicesList
+        (onSelect)="onSelect($event)"
+        [items]="services">
+    </services-list>
+</ion-content>

@@ -1,0 +1,69 @@
+<ion-header class="pulse-modal-header light">
+    <ion-navbar>
+        <ion-buttons left>
+            <button
+                ion-button
+                (tap)="close()">
+                {{globals.getLabel('close')}}
+            </button>
+        </ion-buttons>
+        <ion-title>{{globals.getLabel('interactions')}}</ion-title>
+    </ion-navbar>
+</ion-header>
+<ion-content>
+    <ion-list *ngIf="order.Interactions.length">
+        <ion-item>
+            <ion-label>
+                <div class="dot-wrapper">
+                    <span class="interaction-dot">M</span>
+                </div>
+                <div class="interactions-info">
+                    <span class="title">
+                        {{globals.getLabel('medication')}}
+                    </span>
+                    <div 
+                        class="wrapper"
+                        *ngFor="let interaction of order.Interactions">
+                        <b>{{interaction.severity}}</b>
+                        <div class="content">
+                            {{interaction.drug}}
+                            <div
+                                class="override"
+                                *ngFor="let override of interaction.override.Overrides">
+                                <ion-icon name="md-return-right"></ion-icon>
+                                <b>{{override}}</b>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </ion-label>
+        </ion-item>
+    </ion-list>
+    <ion-list *ngIf="order.Reactions.length">
+        <ion-item>
+            <ion-label>
+                <div class="dot-wrapper">
+                    <span class="interaction-dot allergy">A</span>
+                </div>
+                <div class="interactions-info">
+                    <span class="title">
+                        {{globals.getLabel('allergy')}}
+                    </span>
+                    <div
+                        class="wrapper"
+                        *ngFor="let reaction of order.Reactions">
+                        <div class="content">
+                            {{reaction.drug}}
+                            <div
+                                class="override"
+                                *ngFor="let override of reaction.override.Overrides">
+                                <ion-icon name="md-return-right"></ion-icon>
+                                <b>{{override}}</b>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </ion-label>
+        </ion-item>
+    </ion-list>
+</ion-content>

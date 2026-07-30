@@ -1,0 +1,28 @@
+<ion-header class="pulse-modal-header">
+	<ion-navbar>
+		<ion-buttons left>
+			<button
+				ion-button
+				(tap)="dismiss()">
+				{{globals.getLabel('close')}}
+			</button>
+		</ion-buttons>
+		<ion-title text-center>
+			<div class="title">
+				{{patientName}}
+			</div>
+			<span class="sub-title">
+				{{globals.getLabel('medOrders')}}
+			</span>
+		</ion-title>
+	</ion-navbar>
+</ion-header>
+
+<ion-content class="pulse-tabs">
+    <super-tabs tabsPlacement="top">
+        <super-tab [title]="globals.getLabel(tabs.QUICK_LIST)" [root]="tabs.QUICK_LIST" [rootParams]="tabParams"></super-tab>
+		<super-tab [title]="globals.getLabel(tabs.MOST_USED)" [root]="tabs.MOST_USED" [rootParams]="tabParams"></super-tab>
+		<super-tab [title]="globals.getLabel(tabs.GROUPS)" [root]="tabs.GROUPS"  [rootParams]="tabParams"></super-tab>
+        <super-tab [title]="globals.getLabel(tabs.SEARCH)"  [root]="tabs.SEARCH" [rootParams]="tabParams"></super-tab>
+    </super-tabs>
+</ion-content>

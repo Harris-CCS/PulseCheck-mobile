@@ -1,0 +1,26 @@
+<ion-header>
+    <ion-navbar class="modal-header">
+        <ion-buttons left>
+            <button ion-button (tap)="dismiss()">Close</button>
+        </ion-buttons>
+        <ion-title *ngIf="patient">{{patient.FirstName}} {{patient.LastName}}</ion-title>
+        <ion-buttons right>
+            <button ion-button (tap)="saveLocation()" [disabled]="!selectedLocationId" color="secondary">Ok</button>
+        </ion-buttons>
+    </ion-navbar>
+    <div class="modal-title">Location</div>
+  </ion-header>
+
+  <ion-content>
+      <ng-container *ngIf="siteLocations$|async  as items; else loading">
+        <ion-list>
+          <ng-container *ngFor="let item of items; let i = index">
+              <ion-item-divider color="light" *ngIf="i == 0 || (item.GroupType != items[i-1].GroupType )">{{item.GroupType}}</ion-item-divider>
+              <ion-item (tap)="onLocationClick(item.Id)" [class.selected]="item.Id===selectedLocationId">
+                  {{item.Name}}
+              </ion-item>
+          </ng-container>
+        </ion-list>
+      </ng-container>
+	  <ng-template #loading><div class="pulse-loading"><ion-spinner></ion-spinner>Retrieving locations...</div></ng-template>
+  </ion-content>

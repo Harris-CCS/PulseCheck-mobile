@@ -1,0 +1,30 @@
+<ion-header>
+    <header [title]="title"></header>
+    <tracking-board-toolbar 
+        [MTBFilters]="boardService.MTBFilters"
+        [areasList]="boardService.areas$|async"
+        [selectedFilters]="selectedFilters"
+        [patientsNr]="patientsNr"
+        [siteId]="siteId"
+        (assigneeFilterChanged)="assigneeFilterChanged($event)"
+        (dispoFilterChanged)="dispoFilterChanged($event)"
+        (areaFilterChanged)="areaFilterChanged($event)"
+        (additionalFiltersChanged)="additionalFiltersChanged($event)">
+    </tracking-board-toolbar>
+</ion-header>
+
+<ion-content class="main">
+    <ion-refresher (ionRefresh)="refresh($event)">
+        <ion-refresher-content
+            [pullingText]="globals.getLabel('pullToRefresh')"
+            [refreshingText]="globals.getLabel('refreshing')">
+        </ion-refresher-content>
+    </ion-refresher>
+    <tracking-board-list 
+        [patients]="patients" 
+        [rolePriorities]="rolePriorities"
+        [userInfo]="boardService.userInfo"
+        (onPatientSelect)="selectPatient($event)">
+    </tracking-board-list>
+</ion-content>
+<critical-notification></critical-notification>

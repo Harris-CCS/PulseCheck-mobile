@@ -1,0 +1,80 @@
+<ng-container *ngIf="items; else loading_message">
+    <ion-list class="margin-bottom" *ngIf="items.length; else no_data">
+        <div *ngFor="let item of items;" [ngClass]="{'multiple': item.MaxQuantity > 1 }">
+            <ion-item
+                class="item-header"
+                [ngClass]="{'collapsed': !item.selected}">
+                <ion-label>
+                    {{item.Name}}
+                </ion-label>
+                <button
+                    *ngIf="!item.IsUserFavorite"
+                    item-end
+                    ion-button
+                    icon-only
+                    clear
+                    small
+                    (tap)="toggleFavorite(item)">
+                    <ion-icon name="ios-star-outline"></ion-icon>
+                </button>
+                <button
+                    *ngIf="item.IsUserFavorite"
+                    item-end
+                    ion-button
+                    icon-only
+                    clear
+                    small
+                    (tap)="toggleFavorite(item)">
+                    <ion-icon name="ios-star"></ion-icon>
+                </button>
+                <ion-icon
+                    name="ios-arrow-down"
+                    item-end
+                    *ngIf="!item.selected">
+                </ion-icon>
+                <ion-icon
+                    name="ios-arrow-up"
+                    item-end
+                    *ngIf="item.selected">
+                </ion-icon>
+                <ion-checkbox
+                    color="secondary"
+                    *ngIf="item.MaxQuantity < 2"
+                    (ionChange)="toggleItem(item)"
+                    [(ngModel)]="item.selected">
+                </ion-checkbox>
+                <ion-select 
+                    *ngIf="item.MaxQuantity > 1"
+                    [(ngModel)]="item.selected"
+                    (ionChange)="toggleItem(item)">
+                    <ion-option
+                        *ngFor="let option of item.options"
+                        [value]="option.value">
+                        {{option.text}}
+                    </ion-option>
+                </ion-select>
+            </ion-item>
+            <div [pulse-collapsible]="!item.selected" [refresh]="item.refresh">
+                <questionnaire
+                    *ngIf="item.selected && !item.loading"
+                    (validChange)="questionnaireValidChange($event, item)"
+                    [items]="item.Queries">
+                </questionnaire>
+                <div class="pulse-loading" *ngIf="item.loading">
+                    <ion-spinner></ion-spinner>
+                    {{globals.getLabel('loading')}} queries ...
+                </div>
+            </div>
+        </div>
+    </ion-list>
+    <ng-template #no_data>
+        <div class="no-results">{{noDataFound}}</div>
+    </ng-template>
+</ng-container>
+
+<ng-template #loading_message>
+    <div class="pulse-loading">
+        <ion-spinner></ion-spinner>
+        {{globals.getLabel('loading')}} {{globals.getLabel('favorites')}} ...
+    </div>
+</ng-template>

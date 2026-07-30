@@ -1,0 +1,31 @@
+<ion-content>
+    <patient-toolbar [onPatient]="patient" [userInfo]="userInfo" [locationBusy]="locationBusy" [rolePriorities]="rolePriorities"></patient-toolbar>
+    <ng-container *ngIf="vitals$|async; else loading">
+        <ng-container *ngIf='signVitals.length; else no_data'>
+            <div class="changeView" >
+                <div [class.hide]="activeView!='GRID'" (tap)="changeOrder()">{{globals.getLabel('time')}} <ion-icon name="md-swap"></ion-icon></div>
+                <div (tap)="changeView()">{{changeViewTxt[activeView]}}</div>
+            </div>
+            <vitals-grid [onVitalsReceived]="signVitals|vitals: 'grid': gridOptions" [gridOptions]='gridOptions' [class.hide]="activeView!='GRID'" [onOrderChange]='gridOrder'></vitals-grid>
+            
+            <div [class.hide]="activeView!='CHART'">
+                <pulse-chart [onVitalsReceived]="signVitals|vitals: 'simpleList': pulseListOptions" title="{{globals.getLabel('pulse')}}"></pulse-chart>
+                <div class="chart-title">Blood Presure</div>
+                <blood-chart [onVitalsReceived]="signVitals|vitals: 'BPList': BPListOptions"></blood-chart>
+                <pulse-chart [onVitalsReceived]="signVitals|vitals: 'simpleList': respirationListOptions" title="{{globals.getLabel('respiration')}}"></pulse-chart>
+                <pulse-chart [onVitalsReceived]="signVitals|vitals: 'simpleList': O2ChartListOptions" title="{{globals.getLabel('o2Saturation')}}" [maxY]="100"></pulse-chart>
+                <pulse-chart [onVitalsReceived]="signVitals|vitals: 'simpleList': PainListOptions" title="{{globals.getLabel('pain')}}" [minY]="0" [maxY]="10"></pulse-chart>
+                <pulse-chart [onVitalsReceived]="signVitals|vitals: 'simpleList': TemperatureListOptions" title="{{globals.getLabel('temp')}}"></pulse-chart>
+            </div>
+        </ng-container>
+        <ng-template #no_data>
+            <div class="no-results">{{globals.getLabel('noSignVital')}}</div>
+        </ng-template>
+    </ng-container>
+    <ng-template #loading>
+        <div class="pulse-loading">
+            <ion-spinner></ion-spinner>
+             {{globals.getLabel('retrievingSignVitals')}}...
+        </div>
+    </ng-template>
+</ion-content>

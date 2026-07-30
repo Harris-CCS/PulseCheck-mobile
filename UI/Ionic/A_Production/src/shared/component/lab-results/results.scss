@@ -1,0 +1,65 @@
+.lab-results {
+    width: 50px;
+    position: relative;
+    background-color: #C9C9C9;
+    color: #333;
+    cursor: pointer;
+    flex-flow: column nowrap;
+    display: flex;
+    align-items: center;
+
+    &.normal {
+        background-color: map-get($colors, secondary);
+        color: #fff;
+    }
+
+    &.critical {
+        background-color: map-get($status-colors, critical);
+        color: #fff;
+    }
+
+    &.abnormal {
+        background-color: map-get($status-colors, abnormal);
+        color: #fff;
+    }
+
+    .icons-wrapper {
+        flex-flow: column nowrap;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: 1;
+
+        ion-icon.result {
+            font-size: 2.2rem;
+        }
+    
+        .warning {
+            display: none;
+            margin-bottom: 5px;
+            font-size: 1.1em;
+    
+            &.critical {
+                display: block;
+            }
+        }
+    
+        .late-result {
+            display: none;
+            font-size: 1.1em;
+    
+            &.late {
+                display: block;
+            }
+        }
+    }
+
+    .all-done {
+        font-size: 1rem;
+        display: flex;
+        align-items: flex-start;
+        padding-bottom: 5px;
+        opacity: 0.6;
+        font-weight: map-get($font-weights, normal);
+    }
+}

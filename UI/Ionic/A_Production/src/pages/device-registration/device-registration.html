@@ -1,0 +1,47 @@
+<ion-content  no-padding class="logo-page">
+	<div class="container">
+        <ion-card>
+            <div class="logo">
+                <img src="assets/img/logo_pulsecheck.svg"/>
+            </div>
+            <ion-card-header>
+                {{globals.getLabel('deviceRegMessage')}}
+            </ion-card-header>
+            <form #deviceRegForm="ngForm">
+                <ion-list>
+                    <ion-item>
+                        <ion-label floating>
+                            {{globals.getLabel('registrationCode')}}
+                        </ion-label>
+                        <ion-input
+                            type="text"
+                            name="registrationCode"
+                            required
+                            [(ngModel)]="registrationCode">
+                        </ion-input>
+                    </ion-item>
+                    <ion-item>
+                        <ion-label floating>
+                            {{globals.getLabel('friendlyName')}}
+                        </ion-label>
+                        <ion-input
+                            type="text"
+                            minlength="5"
+                            name="friendlyName"
+                            required
+                            [(ngModel)]="friendlyName">
+                        </ion-input>
+                    </ion-item>
+                </ion-list>
+            </form>
+            <button
+                ion-button
+                (click)="registerDevice()"
+                [disabled]="!deviceRegForm.valid"
+                color="secondary">
+                {{globals.getLabel('submit')}} 
+            </button>
+        </ion-card>
+        <a class="configure-server" (click)="onConfigureServer()">Configure server</a>
+    </div>
+</ion-content>

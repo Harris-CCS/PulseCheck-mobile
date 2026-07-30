@@ -1,0 +1,41 @@
+<ion-header>
+    <ion-navbar>
+        <ion-buttons left>
+            <button ion-button (tap)="dismiss()">
+                {{globals.getLabel('close')}}
+            </button>
+        </ion-buttons>
+        <ion-title>{{globals.getLabel('additionalFilters')}}</ion-title>
+        <ion-buttons right>
+            <button ion-button (tap)="save()" color="secondary">
+                {{globals.getLabel('save')}}
+            </button>
+        </ion-buttons>
+    </ion-navbar>
+</ion-header>
+
+<ion-content>
+    <ion-list radio-group [(ngModel)]="sort">
+        <ion-list-header>{{globals.getLabel('sort')}}</ion-list-header>
+        <ion-item *ngFor="let option of sortingOptions">
+            <ion-label>{{option.label}}</ion-label>
+            <ion-radio [value]="option.value" color="secondary"></ion-radio>
+        </ion-item>
+    </ion-list>
+
+    <ion-list radio-group [(ngModel)]="order">
+        <ion-list-header>{{globals.getLabel('order')}}</ion-list-header>
+        <ion-item *ngFor="let option of sortingOrder">
+            <ion-label>{{option.label}}</ion-label>
+            <ion-radio [value]="option.value" color="secondary"></ion-radio>
+        </ion-item>
+    </ion-list>
+    
+    <ion-list radio-group [(ngModel)]="display">
+        <ion-list-header>{{globals.getLabel('displayByResults')}}</ion-list-header>
+        <ion-item *ngFor="let option of displayOptions">
+            <ion-label>{{option.label}}</ion-label>
+            <ion-radio [value]="option.value" color="secondary"></ion-radio>
+        </ion-item>
+    </ion-list>
+</ion-content>

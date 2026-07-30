@@ -1,0 +1,8 @@
+<ion-content>
+    <patient-toolbar [onPatient]="patient" [userInfo]="userInfo" [locationBusy]="locationBusy" [rolePriorities]="rolePriorities"></patient-toolbar>
+    <orders-list
+        [orders]="medications$|async"
+        [userInfo]="userInfo"
+        (onAcknowledge)="onAcknowledge($event)">
+    </orders-list>
+</ion-content>

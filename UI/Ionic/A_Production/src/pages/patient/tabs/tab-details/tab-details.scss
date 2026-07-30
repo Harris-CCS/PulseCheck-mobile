@@ -1,0 +1,80 @@
+page-tab1 {
+    
+    .label-md, .label-ios{
+        color: map-get($background, gray6);
+        font-size: 1.2rem;
+        margin: 0 8px 1px 0;
+    }
+
+    section + section{
+        margin-top: 15px;
+    }
+
+    .button{
+        margin-left: 0;
+        padding-left: 0;
+        font-size: 1.4rem;
+        height: 2.4rem;
+    }
+
+    .disabled{
+        opacity: .5;
+    }
+
+    section{
+        padding: 20px 40px;
+        font-size: 1.6rem;
+        font-weight: map-get($font-weights, medium);
+    }
+
+    .no-LR-padding{
+        padding-right: 0;
+        padding-left: 0;
+
+        .section-title{
+            padding-left: 40px;
+        }
+    }
+    hr{
+        margin: 0;
+    }
+    
+    .section-title{
+        margin-bottom: 15px;
+        text-transform: uppercase;
+    }
+
+    button{
+        font-weight: map-get($font-weights, medium);
+    }
+
+    .signature{
+        display: inline;
+        color: map-get($colors, gray);
+        margin-left: 10px;
+        position: relative;
+        padding-left: 30px;
+        font-size: 1.4rem;
+    }
+
+    .signature__icon{
+        color: map-get($colors, secondary);
+        font-size: 1.6em;
+        position: absolute;
+        left: 0;
+        top: -2px;
+    }
+
+    .signed-by{
+        font-size: 1.6rem;
+    }
+
+    .signature--expired{
+        .signature__icon{
+            color: map-get($colors, gray);
+        }
+
+        text-decoration: line-through;
+    }
+
+}

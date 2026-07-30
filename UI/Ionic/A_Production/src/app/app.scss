@@ -1,0 +1,698 @@
+// http://ionicframework.com/docs/theming/
+
+
+// App Global Sass
+// --------------------------------------------------
+// Put style rules here that you want to apply globally. These
+// styles are for the entire app and not just one component.
+// Additionally, this file can be also used as an entry point
+// to import other Sass files to be included in the output CSS.
+//
+// Shared Sass variables, which can be used to adjust Ionic's
+// default Sass variables, belong in "theme/variables.scss".
+//
+// To declare rules for a specific mode, create a child rule
+// for the .md, .ios, or .wp mode classes. The mode class is
+// automatically applied to the <body> element in the app.
+@charset "UTF-8";
+
+@font-face {
+	font-family: "pulsecheck";
+	src:url("../assets/fonts/pulsecheck.eot");
+	src:url("../assets/fonts/pulsecheck.eot?#iefix") format("embedded-opentype"),
+		url("../assets/fonts/pulsecheck.woff") format("woff"),
+		url("../assets/fonts/pulsecheck.ttf") format("truetype"),
+		url("../assets/fonts/pulsecheck.svg#pulsecheck") format("svg");
+	font-weight: normal;
+	font-style: normal;
+}
+
+@mixin makeIcon($arg, $val, $size: 1.4rem) {
+	.ai-#{$arg} ,
+	.ion-ios-#{$arg},
+	.ion-ios-#{$arg}-outline ,
+	.ion-md-#{$arg} ,
+	.ion-md-#{$arg}-outline {
+		font-family: inherit;
+
+		&:before {
+			content: $val;
+			font-size: $size;
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			transform: translateX(-50%) translateY(-50%);
+		}
+	}
+}
+
+@include makeIcon(pulse-m, 'M', 1.2rem);
+@include makeIcon(pulse-l, 'L', 1.2rem);
+@include makeIcon(pulse-x, 'X', 1.2rem);
+@include makeIcon(pulse-n, 'N', 1.2rem);
+@include makeIcon(pulse-d, 'D');
+
+body, .item-block, ion-label {
+  	font-weight: map-get($font-weights, medium);
+}
+
+ion-fab button.fab-ios, ion-fab button.fab-wp {
+	box-shadow: 0 4px 6px 0 rgba(0, 0, 0, 0.14), 0 4px 5px rgba(0, 0, 0, 0.1);
+	transition: background-color 300ms cubic-bezier(0.4, 0, 0.2, 1), color 300ms cubic-bezier(0.4, 0, 0.2, 1), -webkit-box-shadow 300ms cubic-bezier(0.4, 0, 0.2, 1);
+	transition: box-shadow 300ms cubic-bezier(0.4, 0, 0.2, 1), background-color 300ms cubic-bezier(0.4, 0, 0.2, 1), color 300ms cubic-bezier(0.4, 0, 0.2, 1);
+	transition: box-shadow 300ms cubic-bezier(0.4, 0, 0.2, 1), background-color 300ms cubic-bezier(0.4, 0, 0.2, 1), color 300ms cubic-bezier(0.4, 0, 0.2, 1), -webkit-box-shadow 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html {
+	background-color: #fff;
+}
+
+ion-app {
+	//background: url("../assets/img/splash.png");
+	//background-size: cover;
+	//background-repeat: no-repeat;
+	//background-position: 0 0;
+	background: transparent !important;
+}
+
+[data-icon]:before {
+	font-family: "pulsecheck" !important;
+	content: attr(data-icon);
+	font-style: normal !important;
+	font-weight: normal !important;
+	font-variant: normal !important;
+	text-transform: none !important;
+	speak: none;
+	line-height: 1;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+[class^="icon-custom-"]:before,
+[class*=" icon-custom-"]:before {
+	font-family: "pulsecheck" !important;
+	font-style: normal !important;
+	font-weight: normal !important;
+	font-variant: normal !important;
+	text-transform: none !important;
+	speak: none;
+	line-height: 1;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+.icon-custom-lab-results:before {
+	content: "\61";
+}
+.icon-custom-heartbeat:before {
+	content: "\62";
+}
+.icon-custom-sort:before {
+	content: "\63";
+}
+.icon-custom-hourglass:before {
+	content: "\64";
+}
+
+.icon-custom-approved:before {
+	content: "\66";
+}
+
+ion-alert.filter {
+	.alert-radio-group button.alert-radio[aria-checked="true"] {
+		.button-inner {
+			.alert-radio-label, .alert-radio-icon .alert-radio-inner, .alert-radio-icon {
+				color: map-get($colors, secondary);
+				border-color: map-get($colors, secondary);
+			}
+		}
+
+		&.alert-radio-button-md .button-inner .alert-radio-icon .alert-radio-inner {
+			background-color: map-get($colors, secondary);
+		}
+
+		&.alert-radio-button-wp .button-inner .alert-radio-icon .alert-radio-inner {
+			background: map-get($colors, secondary);
+		}
+	}
+
+	.alert-button-group button.alert-button.confirm {
+		color: map-get($colors, secondary);
+	}
+
+	.alert-checkbox-group .alert-checkbox[aria-checked="true"] .button-inner {
+		.alert-checkbox-icon {
+			border-color: map-get($colors, secondary);
+			background-color: map-get($colors, secondary);
+		}
+
+		.alert-checkbox-label {
+			color: map-get($colors, secondary);
+		}
+	}
+}
+
+ion-loading.signal-complete .loading-wrapper {
+	.loading-spinner ion-spinner.spinner-bubbles {
+		display: none;
+	}
+
+	.loading-spinner ion-spinner {
+		margin-right: 16px;
+	}
+
+	.loading-content {
+		margin: 0;
+	}
+}
+
+.pulse-loading {
+	margin-top: 25px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-direction: column;
+
+	ion-spinner {
+		margin-right: 10px;
+	}
+}
+
+picis-spinner {
+	display: block;
+	width: 31px;
+	position: fixed;
+	left: 119px;
+	top: 25px;
+}
+
+.loadingMessage, .pulse-loading {
+	font-weight: 300;
+	line-height: 30px;
+	font-size: 16px;
+}
+
+.loadingMessage {
+	text-align: center;
+	display: block;
+}
+
+.blur {
+	ng-component, ion-modal:not(.pin-dialog) {
+		filter: blur(5px);
+	}
+}
+
+ion-alert.server-error hr {
+	background-color: #aaa;
+}
+
+.content-md hr, .content-ios hr{
+	background-color: map-get($background , gray11 );
+	height: 1px;
+}
+
+.modal-title{
+	padding: 15px 20px;
+	text-transform: uppercase;
+	font-size: 1.4rem;
+	color: map-get($background, gray6);
+	border-bottom: 1px solid map-get($background, gray5);
+	margin-bottom: 1px;
+}
+
+.no-results {
+	text-align: center;
+	font-size: 16px;
+	text-transform: uppercase;
+	margin-top: 25px;
+	color: #666;
+}
+
+.interaction-dot {
+	width: 18px;
+	height: 18px;
+	border-radius: 9px;
+	color: #fff;
+	font-size: 1rem;
+	background-color: map-get($status-colors, abnormal-red);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	margin-right: 5px;
+	margin-left: 2px;
+
+	&.allergy {
+		background-color: map-get($status-colors, allergy);
+	}
+
+	&.components {
+		background-color: #fff;
+		border: 2px solid map-get($colors, gray);
+		color: map-get($colors, gray);
+		font-size: 1.2rem;
+		text-transform: lowercase;
+	}
+}
+
+ion-item.item.pulse-checkbox {
+	ion-checkbox.checkbox .checkbox-icon {
+		border-color: map-get($colors, secondary);
+	}
+
+	.item-inner .input-wrapper ion-label.label {
+		color: map-get($background, gray6);
+	}
+}
+
+
+// Special handling for iPhone X screen
+ion-header {
+	header {
+		margin-top: constant(safe-area-inset-top);
+		margin-top: env(safe-area-inset-top);
+	}
+}
+
+ion-nav > .ion-page > ion-content {
+	top: constant(safe-area-inset-top);
+	top: env(safe-area-inset-top);
+	height: calc(100% - constant(safe-area-inset-top));
+	height: calc(100% - env(safe-area-inset-top));
+
+	& > .fixed-content, & > .scroll-content {
+		background: #f8f8f8;
+		top: calc(-1 * constant(safe-area-inset-top));
+		top: calc(-1 * env(safe-area-inset-top));
+
+		& > ion-list ion-item-sliding:last-child{
+			margin-bottom: constant(safe-area-inset-bottom);
+			margin-bottom: env(safe-area-inset-bottom);
+		}
+	}
+}
+
+super-tabs.tabs-placement-bottom > super-tabs-toolbar > ion-toolbar.toolbar.toolbar-md {
+	padding-bottom: constant(safe-area-inset-bottom);
+	padding-bottom: env(safe-area-inset-bottom);
+}
+// end iPhone X
+
+
+ion-header.pulse-modal-header {
+	background-color: #E6E6E6;
+
+	&.light {
+		background-color: map-get($background, header);
+
+		ion-navbar .toolbar-content ion-title.title .toolbar-title {
+			white-space: normal;
+			color: map-get($colors, gray);
+		}
+	}
+
+	&:after {
+		content: none !important;
+	}
+
+	.toolbar-background-ios {
+		border: none !important;
+	}
+
+	ion-navbar {
+		.toolbar-content ion-title.title {
+			left: 0;
+			top: 0;
+			padding: 0 90px 1px;
+			position: absolute;
+			width: 100%;
+			height: 100%;
+			-webkit-transform: translateZ(0);
+			transform: translateZ(0);
+			pointer-events: none;
+
+			.toolbar-title {
+				font-size: 1.5rem;
+				padding: 0;
+				text-align: center;
+				height: 37px;
+				-webkit-line-clamp: 2;
+				text-overflow: ellipsis;
+				-webkit-box-orient: vertical;
+				display: -webkit-box;
+
+				.title {
+					color: map-get($background, gray14);
+					white-space: nowrap;
+					overflow: hidden;
+					text-overflow: ellipsis;
+				}
+
+				.sub-title {
+					text-transform: uppercase;
+					color: map-get($background, gray15);
+				}
+			}
+		}
+
+		ion-buttons {
+			button {
+				width: 77px;
+				white-space: normal;
+				text-align: right;
+			}
+
+			&[left] button .button-inner {
+				padding-left: 10px;
+				justify-content: flex-start;
+			}
+
+			&[right] button .button-inner {
+				padding-right: 10px;
+				justify-content: flex-end;
+			}
+		}
+	}
+
+	&.reverse-title ion-navbar .toolbar-content ion-title.title .toolbar-title {
+		.title {
+			color: map-get($background, gray14);
+			font-weight: map-get($font-weights, normal);
+		}
+
+		.sub-title {
+			color: map-get($background, gray17);
+			font-weight: map-get($font-weights, medium);
+		}
+	}
+}
+
+.toolbar-title {
+	span {
+		font-weight: 300;
+	}
+}
+
+ion-list {
+	.subtext {
+		font-size: 1.4rem;
+		line-height: 1.5rem;
+		margin: 4px 0;
+
+		em {
+			color: #2d2d2d;
+		}
+
+		&.light {
+			color: #8d8c8c;
+			margin: 0;
+			font-weight: map-get($font-weights, normal);
+		}
+	}
+}
+
+ion-content.pulse-tabs.content >.scroll-content {
+	overflow-y: hidden;
+
+	super-tabs {
+		super-tabs-toolbar {
+			padding: 0px 8px 10px 8px;
+			border-bottom: 1px solid #BDBDBD;
+			background-color: #E6E6E6;
+
+			ion-toolbar.toolbar {
+				.toolbar-background {
+					background-color: #fff;
+				}
+
+				&:after {
+					content: none;
+				}
+
+				.toolbar-content .tab-buttons-container {
+					.indicator {
+						display: none;
+					}
+
+					.tab-buttons super-tab-button.title-only {
+						height: 26px;
+						border-right: 1px solid map-get($background, gray15);
+						padding: 0;
+						text-align: center;
+						color: map-get($background, gray16);
+						border-top: 1px solid map-get($background, gray15);
+						border-bottom: 1px solid map-get($background, gray15);
+						border-right: 1px solid map-get($background, gray15);
+						font-size: 1.2rem;
+
+						&:last-child {
+							border-top-right-radius: 4px;
+							border-bottom-right-radius: 4px;
+						}
+
+						&:first-child {
+							border-top-left-radius: 4px;
+							border-bottom-left-radius: 4px;
+							border-left: 1px solid map-get($background, gray15);
+						}
+
+						.title {
+							line-height: 26px;
+							opacity: 1;
+						}
+
+						&.selected {
+							color: #fff;
+							background-color: map-get($background, gray15);
+						}
+					}
+				}
+			}
+		}
+
+		super-tabs-container {
+			height: calc(100% - 37px) !important;
+		}
+	}
+}
+
+ion-item.reset-space {
+	&:not(.input-has-value):not(.input-has-focus):not(.input-has-focus) .item-inner .input-wrapper ion-label.label {
+		transform: translate3d(0, 19px, 0);
+	}
+
+	.item-inner .input-wrapper {
+		ion-input input.text-input, ion-select.select, ion-textarea textarea.text-input, ion-datetime {
+			margin-top: 0;
+			padding-top: 0;
+		}
+
+		ion-select.select .select-placeholder, .select-text, ion-datetime .datetime-text {
+			min-height: 20px;
+		}
+
+		ion-datetime.datetime  {
+			padding-bottom: 8px;
+		}
+	}
+}
+
+.toast-button {
+    position: fixed;
+	position: -webkit-sticky;
+    bottom: -100px;
+    margin: 0;
+    transition: bottom ease 150ms, visibility ease 150ms;
+    visibility: hidden;
+    pointer-events: none;
+	width: 100vw;
+
+	padding-bottom: calc(10px + constant(safe-area-inset-bottom));
+	padding-bottom: calc(10px + env(safe-area-inset-bottom));
+
+    &.show-toast-button {
+		bottom: 0;
+        pointer-events: auto;
+		visibility: visible;
+		z-index: 999;
+    }
+}
+
+.platform-ios .toast-button.show-toast-button {
+	top: calc(100% - 42px);
+}
+
+.mandatory {
+	word-break: break-word;
+
+	&:after {
+		content: "*";
+		color: map-get($background, red);
+	}
+}
+
+ion-input.auto-hide-placeholder {
+	input::-webkit-input-placeholder {
+		color: map-get($background, gray9);
+		font-style: italic;
+	}
+
+	input:-moz-placeholder {
+		color: map-get($background, gray9);
+		font-style: italic;
+	}
+
+	input::-moz-placeholder {
+		color: map-get($background, gray9);
+		font-style: italic;
+	}
+
+	input:-ms-input-placeholder {
+		color: map-get($background, gray9);
+		font-style: italic;
+	}
+
+	input:focus::-webkit-input-placeholder { color:transparent; }
+	input:focus:-moz-placeholder { color:transparent; } /* FF 4-18 */
+	input:focus::-moz-placeholder { color:transparent; } /* FF 19+ */
+	input:focus:-ms-input-placeholder { color:transparent; } /* IE 10+ */
+}
+
+.logo-page .container {
+	background: url(../assets/img/splash.png);
+	background-size: cover;
+	background-repeat: no-repeat;
+	background-position: 0 0;
+	background: #f4f5f7;
+	width: 100%;
+	//min-height: 100%;
+	display: flex;
+	text-align: center;
+	flex-direction: column;
+
+	ion-card.card  {
+        width: 305px;
+        margin: auto;
+        position: absolute;
+		overflow: visible;
+		transform: translate(-50%, -50%);
+		top:40%;
+		left: 50%;
+
+        &.card-ios .item-block:first-child .item-inner,
+        ion-item:not(:last-child) .item-inner {
+            border-bottom: 1px solid #dedede;
+		}
+
+        .item-block {
+            padding: 0 30px;
+		}
+
+		.logo {
+			position: absolute;
+			bottom: -80px;
+			left: 40px;
+			right: 40px;
+
+			img {
+				height: 66px;
+			}
+		}
+
+		.button {
+			margin: auto;
+			display: block;
+			margin-top: 34px;
+			margin-bottom: 17px;
+		}
+	}
+}
+
+.capitalize {
+	text-transform: capitalize;
+}
+
+ion-list.list.margin-bottom {
+	margin-bottom: 45px;
+
+	&.list-ios {
+		margin-bottom: 5px;
+	}
+}
+h2.username {
+	text-align: center;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	text-transform: uppercase;
+	font-size: 18px;
+	padding: 0 10px;
+	font-weight: 300;
+}
+
+
+
+picis-spinner, .background-loader {
+	display: block;
+	width: 39px;
+	position: absolute;
+	left: 0;
+	top: 0px;
+
+	svg {
+		transform: translateZ(0);
+		#complete-1, #complete-3 {
+			fill: #7F8E8F;
+		}
+		#complete-2 {
+			fill: #F31C38;
+		}
+		#line {
+			stroke-opacity: 0;
+			fill-opacity: 0;
+			transition: stroke-opacity 400ms;
+		}
+		#complete-1, #complete-2, #complete-3 {
+			fill-opacity: 1;
+			transition: fill-opacity 200ms;
+		}
+	}
+
+	&.play {
+		svg {
+			#line {
+				shape-rendering: geometricprecision;
+				stroke-opacity: 1;
+				fill-opacity: 1;
+				//stroke-dasharray: 1260;
+				animation: pulse 2s cubic-bezier(0.645, 0.005, 0.765, 0.995) infinite;
+			}
+			#complete-1, #complete-2, #complete-3 {
+				fill-opacity: 0.5;
+				fill: #7F8E8F;
+				transition: fill-opacity 500ms;
+			}
+		}
+	}
+}
+
+.background-loader {
+	z-index: -1;
+	display: block;
+	width: 100px;
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%)
+}
+
+@keyframes pulse {
+	from {
+		//stroke-dashoffset: 1260;
+		transform: translate3D(-431px, 0, 0);
+	}
+	to {
+		//stroke-dashoffset: -1260;
+		transform: translate3D(431px, 0, 0);
+	}
+}

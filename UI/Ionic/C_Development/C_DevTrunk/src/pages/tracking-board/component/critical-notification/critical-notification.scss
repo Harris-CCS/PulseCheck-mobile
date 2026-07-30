@@ -1,0 +1,60 @@
+critical-notification ion-header ion-navbar.toolbar {
+    height: 55px;
+    min-height: 55px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background-color: map-get($status-colors, critical);
+    box-shadow: 1px -1px 5px 0px rgba(0,0,0,0.75);
+    position: fixed;
+    bottom: -55px;
+    transition: bottom ease 300ms, visibility ease 300ms;
+    visibility: hidden;
+
+    &.visible {
+        bottom: 0;
+        visibility: visible;
+    }
+
+    ion-title.title {
+        padding: 0 !important;
+        margin: 0 !important;
+        height: auto !important;
+        min-height: auto !important;
+        position: static;
+
+        .toolbar-title {
+            color: #fff;
+            display: flex;
+            align-items: center;
+            line-height: 1.6rem;
+            padding: 0 12px;
+            text-align: left;
+            font-weight: map-get($font-weights, medium);
+    
+            .warning {
+                font-size: 3.6rem;
+                margin-right: 9px;
+            }
+
+            .content {
+                .title {
+                    font-weight: map-get($font-weights, normal);
+                    font-size: 1.4rem;
+                }
+
+                .message {
+                    font-size: 1.8rem;
+                }
+            }
+        }
+    }
+
+    button.bar-button.bar-button-clear {
+        color: #fff;
+        font-size: 1.4rem;
+        font-weight: map-get($font-weights, medium);
+        margin: 0 0.2rem;
+        padding: 0 5px;
+        text-transform: uppercase;
+    }
+}

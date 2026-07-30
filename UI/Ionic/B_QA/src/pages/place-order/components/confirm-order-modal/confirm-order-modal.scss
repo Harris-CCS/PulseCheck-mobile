@@ -1,0 +1,15 @@
+confirm-order-modal ion-content ion-list ion-list-header {
+    &:not(:first-of-type) {
+        margin-top: 20px;
+    }
+
+    &:last-of-type {
+        &.item-ios {
+            border-top: 0.55px solid #c8c7cc;
+        }
+
+        &.item-md {
+            border-bottom: 1px solid #dedede;
+        }
+    }
+}

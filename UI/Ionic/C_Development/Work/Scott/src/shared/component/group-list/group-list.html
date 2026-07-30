@@ -1,0 +1,48 @@
+<ng-container *ngIf="items; else loading_message">
+    <ion-list class="margin-bottom" *ngIf="items.length; else no_data" pulse-collapsible-list collapsibleItemCls="group-details" [collapsedIndex]="collapsedData" [refreshData]="refreshData">
+        <div *ngFor="let item of items; let i = index;" class="group__item">
+            <ng-container *ngIf="item.Num != 0">
+                <ion-item
+                    class="item-header"
+                    (tap)="onHeaderClicked(item, i)"
+                    [ngClass]="{'collapsed': !item.collapse}">
+                    {{item.Name}}
+                    <span
+                        class="color-code"
+                        *ngIf="item.Style && item.Style.ColorValues && item.Style.ColorValues.length && item.Style.ColorValues[0]"
+                        [ngStyle]="{'background-color': item.Style.ColorValues[0]}">
+                    </span>
+                    <ion-icon
+                        name="ios-arrow-down"
+                        item-end *ngIf="!item.collapse">
+                    </ion-icon>
+                    <ion-icon
+                        name="ios-arrow-up"
+                        item-end *ngIf="item.collapse">
+                    </ion-icon>
+                </ion-item>
+                <div class="group-details">
+                    <simple-order-list
+                        *ngIf="item.collapse"
+                        [items]="item[subListName]"
+                        [selectedItems]="selectedItems"
+                        [nonMedList]="listType == listTypes.SIMPLE_NONMED_LIST ? true : false"
+                        (dirtyItemsChange)="dirtyItemsChange($event, item)"
+                        [listName]="subList">
+                    </simple-order-list>
+                </div>
+            </ng-container>
+            <ion-item-divider *ngIf="item.Num == 0">
+            </ion-item-divider>
+        </div>
+    </ion-list>
+    <ng-template #no_data>
+        <div class="no-results">{{noDataMessage}}</div>
+    </ng-template>
+</ng-container>
+<ng-template #loading_message>
+    <div class="pulse-loading">
+        <ion-spinner></ion-spinner>
+        {{loadingMessage}} {{listName}} ...
+    </div>
+</ng-template>

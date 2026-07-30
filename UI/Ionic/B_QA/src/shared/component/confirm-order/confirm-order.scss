@@ -1,0 +1,61 @@
+confirm-order-modal, confirm-nonmed-modal {
+    ion-header {
+        background-color: map-get($background, header);
+
+        ion-navbar .toolbar-content ion-title.title {
+            left: 0;
+            top: 0;
+            padding: 0 90px 1px;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            transform: translateZ(0);
+            pointer-events: none;
+            display: flex;
+            justify-content: center;
+
+            .toolbar-title {
+                white-space: normal;
+                color: map-get($colors, gray);
+                font-size: 1.5rem;
+                padding: 0;
+                text-align: center;
+                text-transform: uppercase;
+                max-width: 140px;
+            }
+        }
+    }
+
+    ion-content ion-list {
+        ion-list-header .item-inner .input-wrapper ion-label.label {
+            color: map-get($colors, gray);
+       }
+
+        ion-item.item-block {
+            min-height: 4rem;
+
+            .item-inner .input-wrapper ion-select {
+                max-width: 100%;
+                padding: 0 10px;
+
+                .select-text {
+                    font-size: 1.5rem;
+                }
+            }
+
+            &.align-right .item-inner .input-wrapper {
+                justify-content: flex-end;
+
+                ion-label.label {
+                    text-align: right;
+                }
+            }
+
+            &.separator .item-inner .input-wrapper ion-label.label {
+                text-transform: uppercase;
+                color: map-get($background, gray19);
+                font-size: 1.5rem;
+            }
+        }
+    }
+}

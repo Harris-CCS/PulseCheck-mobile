@@ -1,0 +1,26 @@
+<ion-header class="pulse-modal-header light reverse-title">
+    <ion-navbar>
+        <ion-buttons left>
+            <button
+                ion-button
+                (tap)="dismiss()">
+                {{globals.getLabel('close')}}
+            </button>
+        </ion-buttons>
+        <ion-title text-center>
+			<div class="title">
+				{{patientName}}
+			</div>
+			<span class="sub-title">
+				{{globals.getLabel('labResults')}}
+			</span>
+		</ion-title>
+    </ion-navbar>
+</ion-header>
+
+<ion-content class="pulse-tabs">
+    <super-tabs tabsPlacement="top">
+        <super-tab [title]="globals.getLabel('results')" [root]="tabs.RECEIVED_RESULTS" [rootParams]="tabParams"></super-tab>
+        <super-tab [title]="globals.getLabel('lateResults')" [root]="tabs.LATE_RESULTS" [rootParams]="tabParams"></super-tab>
+    </super-tabs>
+</ion-content>

@@ -1,0 +1,75 @@
+<ion-header>
+    <ion-navbar class="modal-header">
+        <ion-buttons left>
+            <button ion-button (tap)="dismiss()">Close</button>
+        </ion-buttons>
+        <ion-title *ngIf="patient">{{patient.FirstName}} {{patient.LastName}}</ion-title>
+    </ion-navbar>
+</ion-header>
+
+<ion-content>
+    <ng-container *ngIf="allergiesMeds$|async as items; else loading">
+        <ng-container *ngIf="allergies.length || medications.length; else no_data">
+
+			<ion-label class="section-title">{{globals.getLabel('allergies')}}</ion-label>
+            <ng-container *ngIf="allergies.length; else no_allergies">
+                <ion-list class="comments" >
+                    <ion-item *ngFor="let allergy of allergies" class="comment">
+                        <p>{{allergy.Name || '-'}}</p>
+						<section *ngIf="allergy.ActionStatus.Description">
+							<label>{{globals.getLabel('status')}}</label>
+							<div>{{allergy.ActionStatus.Description || '-'}}</div>
+						</section>
+                    </ion-item>
+                </ion-list>
+            </ng-container>
+            <ng-template #no_allergies>
+                <div class="no-results">{{globals.getLabel('noAllergies')}}</div>
+            </ng-template>
+
+
+			<ion-label class="section-title">{{globals.getLabel('medications')}}</ion-label>
+            <ng-container *ngIf="medications.length; else no_medications">
+                <ion-list class="comments">
+                    <ion-item *ngFor="let med of medications" class="comment">
+						<p>{{med.Name || '-'}}</p>
+						<div class="medContainer">
+							<section *ngIf="med.Dose">
+								<label>{{globals.getLabel('dose')}}</label>
+								<div>{{med.Dose || '-'}}</div>
+                            </section>
+							<section *ngIf="med.Unit && med.Unit.Name">
+								<label>{{globals.getLabel('unit')}}</label>
+								<div>{{med.Unit && med.Unit.Name ? med.Unit.Name : '-'}}</div>
+							</section>
+
+							<section *ngIf="med.Route && med.Route.Name">
+								<label>{{globals.getLabel('route')}}</label>
+								<div>{{med.Route && med.Route.Name ? med.Route.Name : '-'}}</div>
+							</section>
+							<section *ngIf="med.Schedule && med.Schedule.Name">
+								<label>{{globals.getLabel('schedule')}}</label>
+								<div>{{med.Schedule && med.Schedule.Name ? med.Schedule.Name : '-'}}</div>
+							</section>
+
+							<section *ngIf="med.ActionStatus.Description">
+								<label>{{globals.getLabel('status')}}</label>
+								<div>{{med.ActionStatus.Description || '-'}}</div>
+							</section>
+						</div>
+                    </ion-item>
+                </ion-list>
+            </ng-container>
+            <ng-template #no_medications>
+                <div class="no-results">{{globals.getLabel('noMedications')}}</div>
+            </ng-template>
+
+
+        </ng-container>
+        <ng-template #no_data>
+            <div class="no-results">{{globals.getLabel('noAllergiesMedications')}}</div>
+        </ng-template>
+    </ng-container>
+    <ng-template #loading><div class="pulse-loading">
+		<ion-spinner></ion-spinner>{{globals.getLabel('retrievingData')}}...</div></ng-template>
+</ion-content>

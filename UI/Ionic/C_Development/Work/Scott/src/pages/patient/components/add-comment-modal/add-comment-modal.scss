@@ -1,0 +1,26 @@
+add-comment-modal {
+    .toolbar{
+        padding-bottom: 0px;
+        min-height: 40px;
+        margin-bottom: -2px;
+    }
+
+    .selected{
+        color:  map-get($colors, secondary);
+    }
+
+    .bullet{
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        display: inline-block;
+        position: absolute;
+        left: 8px; 
+        top: 16px;
+    }
+
+    .comment{
+        position: relative;
+        padding-left: 30px;
+    }
+}

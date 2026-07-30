@@ -1,0 +1,15 @@
+<ion-header>
+    <header [title]="title"></header>
+    <div class="patient-container">
+        <patient-row [patient]="patient" [simpleRow]="simpleRow" (onLabResults)="onLabResults($event)"></patient-row>
+        <lab-results [patient]="patient"></lab-results>
+    </div>
+</ion-header>
+
+<ion-content no-bounce class="main">
+    <super-tabs class="tabs-patient" tabsPlacement="bottom">
+        <ng-container *ngFor="let tab of tabsPatient">
+            <super-tab [title]='tab.title' [icon]='tab.icon' [root]='tab.page' [rootParams]="tabParams" [id]="tab.id"></super-tab>
+        </ng-container>
+    </super-tabs>
+</ion-content>

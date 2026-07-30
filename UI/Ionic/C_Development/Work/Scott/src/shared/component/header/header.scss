@@ -1,0 +1,68 @@
+header {
+	background-color: color($background, header);
+	height: 65px;
+	position: relative;
+
+	.logo {
+
+		position: absolute;
+		left: 50%;
+		top: 20px;
+		text-align: left;
+		padding-left: 44px;
+		transform: translateX(-50%);
+		overflow: hidden;
+		text-overflow: ellipsis;
+		max-width: 60%;
+		padding-top: 0px;
+
+		.title {
+			font-size: 1.1em;
+			font-weight: 800;
+			text-transform: uppercase;
+			color: map-get($background, gray5);
+			white-space: nowrap;
+			text-overflow: ellipsis;
+			overflow: hidden;
+			margin-top: -3px;
+			text-align: left;
+			text-indent: -1px;
+		}
+
+		svg#type {
+			height: 22px;
+		}
+	}
+
+	.button {
+		position: absolute;
+		right: 0px;
+		bottom: 0px;
+		margin-right: 0.5rem;
+	}
+
+	ion-spinner {
+		position: absolute;
+		top: 50%;
+		transform: translateY(-50%);
+		right: 10px;
+	}
+
+	.go-back {
+		left: 3.5px;
+	}
+}
+
+ion-navbar.toolbar {
+	height: 65px;
+	padding: 0;
+
+	.toolbar-background {
+		background: none;
+	}
+
+	.back-button.show-back-button {
+		margin-left: .8em;
+		margin-top: 1em;
+	}
+}

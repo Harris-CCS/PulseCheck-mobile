@@ -1,0 +1,70 @@
+tracking-board-list ion-list.list {
+    margin-bottom: 60px;
+
+    ion-item-sliding ion-item-options {
+        border-bottom: 1px solid #9C9C9C;
+
+        button {
+            width: 60px;
+            white-space: normal;
+            font-size: 1.1rem;
+            color: map-get($colors, primary);
+
+            .button-inner {
+                text-align: left;
+                align-items: flex-start;
+                padding: 0 3px;
+
+                >div {
+                    text-transform: uppercase;
+                }
+            }
+
+            &:first-child {
+                border-right: 1px solid #9C9C9C;
+            }
+
+            .order-type {
+                font-size: 1.8rem;
+                color: map-get($colors, secondary);
+                margin-top: 7px;
+                line-height: 1.6rem;
+            }
+        }
+    }
+
+    ion-item.item-block {
+        padding: 0 !important;
+        min-height: 90px;
+
+        &.item-ios .item-inner, &.item-md .item-inner{
+            border-bottom: 1px solid #9C9C9C;
+        }
+    
+        .item-inner {
+            padding: 0 !important;
+            
+            .input-wrapper ion-label {
+                margin: 0;
+                display: flex;
+                flex-flow: row nowrap;
+    
+                patient-row {
+                    flex: 1;
+                    overflow: hidden;
+                }
+
+                patient-signup {
+                    flex: 0 70px;
+                    align-self: stretch;
+                }
+
+                lab-results {
+                    flex-shrink: 0;
+                    align-self: stretch;
+                    display: flex;
+                }
+            }
+        }
+    } 
+}

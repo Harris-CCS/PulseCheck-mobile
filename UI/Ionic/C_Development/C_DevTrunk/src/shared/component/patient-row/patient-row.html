@@ -1,0 +1,40 @@
+<div
+    class="info-wrapper {{patient.Urgency.Style.ColorName|lowercase}}"
+    *ngIf="patient"
+    [class.patient-simple]="simpleRow">
+    <div class="details">
+        <div class="location-info">
+            <span class="location" *ngIf="!simpleRow">
+                {{patient.Bed ? patient.Ward + " " + patient.Bed : patient.Ward}}
+            </span>
+			<span class="location-hold" *ngIf="patient.Ward2 && !simpleRow">
+                {{patient.Ward2}}
+            </span>
+            <ion-icon
+                class="icon-custom-heartbeat {{patient.VitalIndicator.Style.ColorName|lowercase}}">
+            </ion-icon>
+        </div>
+        <div class="name">
+            <span class="text">{{patient.DisplayName ? patient.DisplayName : patient.LastName + " " + patient.FirstName}}</span>
+            <span class="patient-indicator" *ngIf="patient.orderIndicators.patientIndicator"></span>
+        </div>
+        <div class="demographics">
+            <b>{{patient.Demographics.Gender | slice:0:1}}</b>, {{patient.Demographics.Age|age}}
+            <span *ngIf="patient.DisplayWeight && simpleRow">, {{patient.DisplayWeight}}</span>
+            <span *ngIf="patient.DisplayHeight && simpleRow">, {{patient.DisplayHeight}}</span>
+			<span *ngIf="!simpleRow && patient.DispoLocation && patient.DispoLocation.Code">
+                , {{globals.getLabel('dispo')}} <b>{{patient.DispoLocation.Code}}</b>
+            </span>
+        </div>
+        <div class="footer">
+            <div class="complaint" *ngIf="!simpleRow">
+                <ion-icon name="md-calendar"></ion-icon>
+                <span>{{patient.Complaint?.Name || globals.getLabel('noComplaint')}}</span>
+            </div>
+            <span class="time" *ngIf="patient.LOSMins">
+                <span>{{patient.LOSMins|lengthOfStay}}</span>
+                <ion-icon name="md-stopwatch"></ion-icon>
+            </span>
+        </div>
+    </div>
+</div>

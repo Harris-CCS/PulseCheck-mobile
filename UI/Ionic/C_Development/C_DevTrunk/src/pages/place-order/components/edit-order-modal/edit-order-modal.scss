@@ -1,0 +1,90 @@
+edit-order-modal ion-content ion-list {
+    ion-list-header {
+        &:last-of-type {
+            padding-top: 35px;
+
+            &.item-md.list-header-md {
+                border-top: none;
+            }
+        }
+
+        .item-inner .input-wrapper ion-label.label {
+            color: map-get($colors, gray);
+        }
+    }
+
+    .input-selector-group {
+        display: flex;
+
+        .group-label ion-label {
+            text-transform: uppercase;
+            color: map-get($colors, gray);
+        }
+
+        ion-item.field-item {
+            width: 80px;
+            padding-left: 0;
+            flex-grow: 0;
+            flex-shrink: 0;
+            min-height: 4rem;
+
+            &:not(.input-has-value):not(.input-has-focus) .item-inner .input-wrapper ion-label.label {
+                transform: translate3d(0, 16px, 0);
+            }
+
+            &.input-item {
+                margin-right: 20px;
+            }
+
+            .item-inner .input-wrapper {
+                height: 40px;
+                font-size: 0;
+
+                ion-label.label {
+                    margin-top: 3px;
+                    font-size: 1.2rem;
+                }
+
+                ion-input input.text-input, ion-select.select {
+                    margin-bottom: 0;
+                    padding-bottom: 5px;
+                    font-size: 1.5rem;
+                }
+            }
+        }
+    }
+
+    .overrides-container .overrides-wrapper {
+        &:last-child {
+            margin-top: 35px;
+        }
+
+        .overrides {
+            margin-top: 35px;
+
+            &:first-child {
+                margin-top: 0;
+            }
+
+            .override-drug {
+                padding-left: 16px;
+                margin-top: 13px;
+                color: map-get($background, gray17);
+                font-size: 1.8rem;
+                font-weight: map-get($font-weights, bold);
+                display: flex;
+
+                .interaction-dot {
+                    flex-shrink: 0;
+                    flex-grow: 0;
+                    margin-top: 0.2rem;
+                    margin-right: 10px;
+                }
+    
+                .interaction {
+                    text-transform: lowercase;
+                }
+            }
+        }
+    }
+}

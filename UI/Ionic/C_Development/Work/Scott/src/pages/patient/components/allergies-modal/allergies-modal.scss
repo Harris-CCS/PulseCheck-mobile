@@ -1,0 +1,27 @@
+allergies-modal {
+	ion-label {
+		text-indent: 16px;
+		&.section-title {
+			color: #666;
+		}
+	}
+    label{
+        text-transform: capitalize;
+		font-weight: 200;
+		font-size: 0.8em;
+		display: block;
+		margin-top: 1em;
+    }
+	.medContainer {
+		display: flex;
+		flex-wrap: wrap;
+	}
+	.item-ios p {
+		font-size: 1.6rem;
+		color: #000;
+		letter-spacing: -0.5px;
+	}
+	section div {
+		color: #666;
+	}
+}

@@ -1,0 +1,110 @@
+<form #questionnaireForm="ngForm">
+    <ion-list *ngIf="items?.length; else no_data">
+        <ion-item
+            [ngSwitch]="query.Type"
+            [ngClass]="{'reset-space': query.Type != queryTypes.OTHER && query.Type != queryTypes.INSTRUCTION, 'instruction-query': query.Type == queryTypes.INSTRUCTION}"
+            *ngFor="let query of items; let idx = index">
+            <ion-label
+                floating
+                color="gray2"
+                *ngIf="query.Type != queryTypes.OTHER && query.Type != queryTypes.INSTRUCTION"
+                [ngClass]="{'mandatory': query.Required}">
+                {{query.Description}}
+            </ion-label>
+            <ion-label
+                color="gray2"
+                *ngIf="query.Type == queryTypes.INSTRUCTION && query.Description">
+                &#8226; {{query.Description}}
+            </ion-label>
+            <ion-input
+                *ngSwitchCase="queryTypes.TEXT"
+                [name]="query.Type + '_' + idx"
+                [maxlength]="query.MaxLength"
+                [required]="query.Required"
+                [(ngModel)]="query.Value">
+            </ion-input>
+            <ion-select
+                *ngSwitchCase="queryTypes.CODE"
+                [name]="query.Type + '_' + idx"
+                [required]="query.Required"
+                [(ngModel)]="query.Value">
+                <ion-option
+                    *ngFor="let option of query.Codes"
+                    [value]="option.Value">
+                    {{option.Display}}
+                </ion-option>
+            </ion-select>
+            <ion-label
+                class="instruction"
+                *ngIf="query.Type == queryTypes.INSTRUCTION && query.Value">
+                &#8226; {{query.Value}}
+            </ion-label>
+            <ion-datetime
+                *ngSwitchCase="queryTypes.DATE"
+                displayFormat="DDD MMM D, YYYY"
+                pickerFormat="D MMMM YYYY"
+                [name]="query.Type + '_' + idx"
+                [required]="query.Required"
+                [(ngModel)]="query.Value">
+            </ion-datetime>
+            <ion-datetime
+                *ngSwitchCase="queryTypes.DATETIME"
+                displayFormat="DDD MMM D, YYYY HH:mm"
+                pickerFormat="D MMM YYYY HH mm"
+                [name]="query.Type + '_' + idx"
+                [required]="query.Required"
+                [(ngModel)]="query.Value">
+            </ion-datetime>
+            <ion-datetime
+                *ngSwitchCase="queryTypes.TIMEONLY"
+                displayFormat="HH:mm"
+                pickerFormat="HH mm"
+                [name]="query.Type + '_' + idx"
+                [required]="query.Required"
+                [(ngModel)]="query.Value">
+            </ion-datetime>
+            <ion-input
+                *ngSwitchCase="queryTypes.NUMBER"
+                type="number"
+                [name]="query.Type + '_' + idx"
+                [maxlength]="query.MaxLength"
+                [required]="query.Required"
+                [(ngModel)]="query.Value">
+            </ion-input>
+            <div class="query other" *ngSwitchCase="queryTypes.OTHER">
+                <div
+                    ion-text color="gray2"
+                    [ngClass]="{'mandatory': query.Required}">
+                    {{query.Description}}
+                </div>
+                <ion-item>
+                    <ion-select
+                        [(ngModel)]="query.selectorValue"
+                        (ionChange)="onSelectorValueChanged(query)"
+                        [required]="query.Required  && !query.freeTextValue"
+                        [name]="query.Type + '_code_' + idx">
+                        <ion-option
+                            *ngFor="let option of query.Codes"
+                            [value]="option.Value">
+                            {{option.Display}}
+                        </ion-option>
+                    </ion-select>
+                </ion-item>
+                <ion-item>
+                    <ion-input
+                        class="auto-hide-placeholder"
+                        [name]="query.Type + '_text_' + idx"
+                        [required]="query.Required && !query.selectorValue"
+                        (ionChange)="onFreeTextChanged(query)"
+                        [maxlength]="query.MaxLength"
+                        placeholder="Free text"
+                        [(ngModel)]="query.freeTextValue">
+                    </ion-input>
+                </ion-item>
+            </div>
+        </ion-item>
+    </ion-list>
+    <ng-template #no_data>
+        <div class="no-results">{{globals.getLabel('noQueries')}}</div>
+    </ng-template>
+</form>

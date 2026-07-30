@@ -1,0 +1,5 @@
+bed-selection-modal {
+    .selected{
+        color:  map-get($colors, secondary);
+    }
+}

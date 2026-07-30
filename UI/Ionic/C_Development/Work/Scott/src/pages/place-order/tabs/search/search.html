@@ -1,0 +1,25 @@
+<ion-content>
+    <ion-searchbar
+        [(ngModel)]="searchStr"
+        [showCancelButton]="shouldShowCancel"
+        (ionInput)="onSearch($event)">
+    </ion-searchbar>
+    <group-list
+        *ngIf="searchStr && searchStr.trim().length > 1"
+        [selectedItems]="selectedItems"
+        [items]="orders$|async"
+        [noDataMessage]="globals.getLabel('noOrders')"
+        [loadingMessage]= "globals.getLabel('searching')"
+        [onGroupDetails]="groupDetails"
+        (onSelect)="onSelect($event)">
+    </group-list>
+    <button
+        class="toast-button"
+        color="secondary"
+        ion-button
+        block
+        (tap)="onCreateOrderClicked()"
+        [ngClass]="{'show-toast-button': selectedItems.length}">
+        {{globals.getLabel('createOrder')}}
+    </button>
+</ion-content>

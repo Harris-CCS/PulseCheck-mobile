@@ -1,0 +1,87 @@
+ion-modal.pin-dialog {
+    z-index: 9999999 !important;
+
+    ion-backdrop {
+        visibility: visible;
+    }
+
+    .modal-wrapper {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        right: 0;
+        left: 0;
+        margin: auto;
+        width: 300px;
+        height: 470px;
+
+        pin-dialog {
+            pointer-events: auto !important;
+            
+            ion-content .scroll-content {
+                overflow: hidden;
+    
+                .toolbar ion-title {
+                    padding: 0;
+                }
+    
+                ion-item {
+                    position: relative;
+                    .pin-info {
+                        text-transform: uppercase;
+                        font-size: 1.8rem;
+                        line-height: 1.8rem;
+                        color: #666;
+                        margin: 1rem 0;
+                        position: relative;
+                        display: block;
+                    }
+                    .pin-info-alt {
+                        font-size: 1.4rem;
+                        color: #5a5a5a;
+                    }
+                    .pin-mask {
+                        position: absolute;
+                        top: 1rem;
+                        right: 2rem;
+                        font-size: 4rem;
+                        line-height: 3.7rem;
+                        color: map-get($colors, secondary);
+    
+                        .item-inner .input-wrapper ion-label.label {
+                            text-align: center;
+                        }
+                    }
+                }
+    
+                .pin-actions {
+                    margin-top:-20px;
+                }
+    
+                .number-pad {
+                    display: flex;
+                    flex-flow: row wrap;
+                    margin: 20px 30px;
+                    justify-content: space-between;
+                    align-items: center;
+    
+                    button.button:last-of-type {
+                        width: 70px;
+                    }
+        
+                    .number-key{
+                        width: 70px;
+                        height: 70px;
+                        border-radius: 35px;
+                        margin: 5px 0;
+                        font-size: 3rem;
+    
+                        &.last-nr {
+                            margin-left: 85px;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

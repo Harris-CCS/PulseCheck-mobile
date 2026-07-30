@@ -1,0 +1,45 @@
+group-list >ion-list >div {
+    &.group__item{
+        width: 100%
+    }
+    >ion-item.item-block {
+        padding-left: 0;
+    
+        .item-inner {
+            .input-wrapper {
+                padding-left: 10px;
+
+                ion-label {
+                    white-space: normal;
+
+                    .color-code {
+                        display: inline-block;
+                        width: 10px;
+                        height: 10px;
+                        border-radius: 50%;
+                        margin-left: 5px;
+                    }
+                }
+            }
+
+            ion-icon {
+                color: map-get($colors, gray);
+            }
+        } 
+    }
+
+    simple-order-list ion-list.list {
+        margin-bottom: 0 !important;
+    }
+
+    ion-item-divider {
+        border-bottom: 0.55px solid #c8c7cc;
+
+        &.item-md {
+            border-bottom: 0.55px solid #dedede;
+        }
+    }
+    .group-details{
+        padding-top: 1px;
+    }
+}

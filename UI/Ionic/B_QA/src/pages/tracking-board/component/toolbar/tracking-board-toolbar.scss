@@ -1,0 +1,87 @@
+tracking-board-toolbar ion-toolbar.toolbar {
+    padding-left: 10px;
+    padding-right: 5px;
+
+    &.toolbar-md {
+        padding-bottom: 0;
+        min-height: 46px;
+    }
+
+    &.toolbar-ios {
+        padding-bottom: 7px;
+        min-height: 45px;
+    }
+
+    .toolbar-background {
+        background-color: #f2f2f2;
+    }
+
+    .toolbar-content {
+        display: flex;
+
+        .segment-container {
+            position: relative;
+            flex: 1;
+            margin-right: 6px;
+    
+            ion-segment.segment-ios {
+                position: relative;
+            }
+    
+            ion-segment ion-segment-button.segment-button {
+                flex: 1 auto;
+                width: auto;
+            }
+        }
+    }
+
+    ion-buttons {
+        display: flex;
+        margin: 0;
+
+        button.bar-button {
+            margin: 0 4px;
+            flex: 1;
+            height: auto;
+            font-size: 1.1rem;
+            padding: 0 5px;
+            width: 3.5rem;
+            height: 26px;
+
+            &.selected-filter {
+                color: map-get($colors, secondary);
+            }
+
+            .button-inner {
+                flex-flow: column nowrap;
+
+                >div {
+                    text-transform: uppercase;
+                }
+
+                ion-icon.icon {
+                    line-height: 1;
+                    height: 1.4rem;
+                    margin-bottom: 3px;
+
+                    &.dispo-icon:before {
+                        position: static;
+                        top: auto;
+                        left: auto;
+                        transform: none;
+                        font-weight: bold;
+                        font-size: 1.8rem;
+                    }
+
+                    &.location-icon {
+                        font-size: 1.6rem;
+                    }
+
+                    &.sort-icon {
+                        font-size: 2.2rem;
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,20 @@
+<ion-content>
+    <group-list
+        [listName]="globals.getLabel('groups')"
+        [items]="orders$|async"
+        [noDataMessage]="globals.getLabel('noOrders')"
+        [selectedItems]="selectedItems"
+        (onSelect)="onSelect($event)"
+        [onGroupDetails]="groupDetails"
+        >
+    </group-list>
+    <button
+        class="toast-button"
+        color="secondary"
+        ion-button
+        block
+        (tap)="onCreateOrderClicked()"
+        [ngClass]="{'show-toast-button': selectedItems.length}">
+        {{globals.getLabel('createOrder')}}
+    </button>
+</ion-content>

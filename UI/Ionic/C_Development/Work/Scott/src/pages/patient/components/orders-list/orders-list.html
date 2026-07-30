@@ -1,0 +1,101 @@
+<ng-container *ngIf="ordersList; else loading">
+    <ion-list *ngIf="ordersList.length; else no_data" pulse-collapsible-list collapsibleItemCls="order-details" [collapsedIndex]="collapsedData">
+        <ion-item *ngFor="let order of ordersList; let i = index;">
+            <div class="order-header" (click)="onHeaderClicked(order, i)" [ngClass]="{'collapsed': !order.collapse}">
+                <div class="order-index">{{i + 1}}</div>
+                <div class="order-info">
+                    {{order.Name}}
+                    <div class="status" [ngClass]="order.status">
+                        {{order.status}}
+                    </div>
+                </div>
+                <ion-icon *ngIf="!order.isOutstanding" name="md-checkmark"></ion-icon>
+                <div *ngIf="order.isOutstanding && userInfo?.isNurse" class="acknowledge-wrapper">
+                    <ion-icon
+                        name="ios-arrow-round-up"
+                        class="acknowledge"
+                        (click)="onAcknowledgeClicked($event, order)">
+                    </ion-icon>
+                    <span class="acknowledge-text">{{globals.getLabel('ack')}}</span>
+                </div>
+            </div>
+            
+            <div class="order-details">
+                <ng-container *ngIf="order.collapse">
+                    <ng-container *ngIf="ordersList.isMedList; else non_med_list">
+                        <div class="section order-give-info">
+                                {{order.Dose}} {{order.Unit}}
+                                <span *ngIf="order.Route">, {{order.Route}}</span>
+                                <span *ngIf="order.IVType">, {{order.IVType}}</span>
+                                <span *ngIf="order.IVLocation">, {{order.IVLocation}}</span>
+                            </div>
+                            <ng-container *ngIf="order.Components && order.Components.length">
+                                <div class="section">
+                                    <div class="section-title">{{globals.getLabel('description')}}</div>
+                                    <div *ngFor="let component of order.Components" class="order-component">
+                                        <div class="component-name">
+                                            {{component.ActiveName}} <b>({{component.BrandName}})</b>
+                                        </div>
+                                        {{component.DrugForm}}
+                                        <span *ngIf="component.DrugStrength">, <b>{{component.DrugStrength}}</b></span>
+                                        <span *ngIf="component.DrugRoute">, {{component.DrugRoute}}</span>
+                                    </div>
+                                </div>
+                            </ng-container>
+                            <div class="section" *ngIf="order.OrderForUser">
+                                <div class="section-title">{{globals.getLabel('orderedBy')}}</div>
+                                <b>{{order.OrderForUser.LastName}}, {{order.OrderForUser.FirstName}}</b>
+                                <div class="section-subtitle">{{order.OrderDate|date:'EEE, MMMM dd, y @ HH:mm'}}</div>
+                            </div>
+                            <div class="section" *ngIf="order.Schedule || order.Repeat">
+                                <div class="section-title">{{globals.getLabel('schedule')}}</div>
+                                <b>{{order.Schedule}}<span *ngIf="order.Repeat"><ng-container *ngIf="order.Schedule">,</ng-container> repeat {{order.Repeat}}</span></b>
+                            </div>
+                            <div class="section" *ngIf="order.OrderUser">
+                                <div class="section-title">{{globals.getLabel('enteredBy')}}</div>
+                                <div>{{order.OrderUser.LastName}}, {{order.OrderUser.FirstName}}</div>
+                            </div>
+                            <div class="section" *ngIf="order.AckUser">
+                                <div class="section-title">{{globals.getLabel('acknowledgedBy')}}</div>
+                                <b>{{order.AckUser.LastName}}, {{order.AckUser.FirstName}}</b>
+                                <div class="section-subtitle">{{order.AckDate|date:'EEE, MMMM dd, y @ HH:mm'}}</div>
+                            </div>
+                            <div class="section" *ngIf="order.GiveUser">
+                                <div class="section-title">{{globals.getLabel('givenBy')}}</div>
+                                <b>{{order.GiveUser.LastName}}, {{order.GiveUser.FirstName}}</b>
+                                <div class="section-subtitle">{{order.GiveDate|date:'EEE, MMMM dd, y @ HH:mm'}}</div>
+                            </div>
+                            <div class="section" *ngIf="order.CancelUser">
+                                <div class="section-title">{{globals.getLabel('canceledBy')}}</div>
+                                <b>{{order.CancelUser.LastName}}, {{order.CancelUser.FirstName}}</b>
+                                <div class="section-subtitle">{{order.CancelDate|date:'EEE, MMMM dd, y @ HH:mm'}}</div>
+                            </div>
+                            <div class="section" *ngIf="order.Notes">
+                                <div class="section-title">{{globals.getLabel('notes')}}</div>
+                                <div>{{order.Notes}}</div>
+                            </div>
+                    </ng-container>
+                    <ng-container #non_med_list *ngIf="order.Events && order.Events.length">
+                        <div class="section" *ngFor="let event of order.Events">
+                            <div class="section-title">
+                                {{event.Description == 'Ordered' ? globals.getLabel('orderedBy') : event.Description}}
+                            </div>
+                            <b>{{event.User.Initials}}</b>
+                            <div class="section-subtitle">{{event.DateTime|date:'EEE, MMMM dd, y @ HH:mm'}}</div>
+                        </div>
+                    </ng-container>
+                </ng-container>
+
+            </div>
+        </ion-item>
+    </ion-list>
+    <ng-template #no_data>
+        <div class="no-results">{{globals.getLabel('noOrders')}}</div>
+    </ng-template>
+</ng-container>
+<ng-template #loading>
+    <div class="pulse-loading">
+        <ion-spinner></ion-spinner>
+        {{globals.getLabel('loadingOrders')}}
+    </div>
+</ng-template>

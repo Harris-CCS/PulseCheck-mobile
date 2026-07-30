@@ -1,0 +1,29 @@
+<ng-container *ngIf="patientDetails as details; else loading">
+    <ion-list *ngIf="details.Comments; else no_comment" class="comments" (touchstart)="move($event);" (touchmove)="move($event);">
+        <ion-item-sliding *ngFor="let comment of details.Comments" [class.disabled]="comment.CommentNumOnTrackingBoard == deleteCommentId">
+            <ion-item class="comment">
+                <ion-avatar item-start>
+                    <div class="comment-color" [style.background-color]="comment.Style && comment.Style.ColorCode ? comment.Style.ColorValues[0] : '#fff'"></div>
+                </ion-avatar>
+                <p>{{comment.Text}}</p>
+                <div>
+                    {{globals.getLabel('enteredBy')}}: <b>{{comment.User.Initials}}</b> on {{comment.DateTime | date:'EEE MMM d, y HH:mm'}}
+                </div>
+
+            </ion-item>
+
+            <ion-item-options side="right">
+                <button ion-button clear color="danger" (tap)="deleteComment(comment.CommentNumOnTrackingBoard)">
+                    <ion-icon name="trash"></ion-icon>
+                </button>
+            </ion-item-options>
+        </ion-item-sliding>
+    </ion-list>
+    <ng-template #no_comment ><div class="message"> {{globals.getLabel('noComment')}} </div></ng-template>
+</ng-container>
+
+<ng-template #loading><div class="pulse-loading"><ion-spinner></ion-spinner>{{globals.getLabel('retrievingComments')}}...</div></ng-template>
+
+<div class="comments-action">
+    <button ion-button color="secondary" clear (tap)=onAddComment($event)>{{globals.getLabel('addComment')}}</button>
+</div>

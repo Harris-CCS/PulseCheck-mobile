@@ -1,0 +1,24 @@
+<div
+    class="lab-results"
+    [ngClass]="patient.orderIndicators.status"
+    *ngIf="patient && patient.orderIndicators.hasResults"
+    (click)="labResultsClicked($event)">
+    <div class="icons-wrapper">
+        <ion-icon
+            class="warning"
+            name="md-warning"
+            [ngClass]="{'critical': patient.orderIndicators.status == 'critical'}">
+        </ion-icon>
+        <ion-icon
+            class="icon-custom-lab-results result">
+        </ion-icon>
+        <ion-icon
+            class="late-result"
+            name="md-alarm"
+            [ngClass]="{'late': patient.orderIndicators.late}">
+        </ion-icon>
+    </div>
+    <div *ngIf="patient.orderIndicators.allDone" class="all-done">
+        <ion-icon name="md-done-all"></ion-icon> {{globals.getLabel('all')}}
+    </div>
+</div>
